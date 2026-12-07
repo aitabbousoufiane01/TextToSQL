@@ -43,7 +43,7 @@ class Parser:
 
     def advance(self):
         """Consomme le jeton courant et le renvoie.
-        On ne dépasse jamais EOF : peek() reste donc toujours valide."""
+        On ne dépasse jamais EOF : peek reste donc toujours valide."""
         jeton = self.tokens[self.i]
         if jeton.type != "EOF":
             self.i += 1
@@ -59,6 +59,12 @@ class Parser:
         if self.check(*types):
             return self.advance()
         return None
+    
+    def erreur(self, message):
+            """Fabrique une ParseError qui désigne le jeton courant."""
+            jeton = self.peek()
+            trouve = "end of query" if jeton.type == "EOF" else repr(jeton.value)
+            return ParseError(f"{message}, got {trouve}", self.i, jeton.pos)
 
     def expect(self, type, ce_quon_attend):
         """Consomme un jeton de ce type, ou lève une ParseError."""
@@ -66,11 +72,6 @@ class Parser:
             return self.advance()
         raise self.erreur(f"expected {ce_quon_attend}")
 
-    def erreur(self, message):
-        """Fabrique une ParseError qui désigne le jeton courant."""
-        jeton = self.peek()
-        trouve = "end of query" if jeton.type == "EOF" else repr(jeton.value)
-        return ParseError(f"{message}, got {trouve}", self.i, jeton.pos)
 
     # ------------------------------------------------------------------
     # Une méthode par règle de la grammaire

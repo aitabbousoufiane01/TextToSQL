@@ -117,3 +117,4 @@ def test_token_est_immuable():
     jeton = tokenize("a")[0]
     with pytest.raises(Exception):
         jeton.value = "b"
+
