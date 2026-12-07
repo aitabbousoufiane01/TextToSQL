@@ -1,0 +1,1124 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atelier tests · 10 · TextToSQL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,450;0,9..144,560;1,9..144,450&family=Jost:wght@300;400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<script>(function(){var q=/[?&]mode=(light|dark)/.exec(location.search),m=null;try{m=localStorage.getItem("doc-mode")}catch(e){}if(q)m=q[1];var d=document.documentElement;d.setAttribute("data-mode",m==="light"||m==="dark"?m:(d.getAttribute("data-mode")==="light"?"light":"dark"))})();</script>
+<script id="cc-theme-head">(function(){var d=document.documentElement,q=/[?&]mode=(light|dark)/.exec(location.search),p=null;try{p=localStorage.getItem("cc-mode")}catch(e){}if(p!=="dark"&&p!=="light"&&p!=="system")p=d.getAttribute("data-theme-default")||"system";if(q)p=q[1];d.setAttribute("data-theme",p);d.setAttribute("data-mode",p==="system"?(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"):p);})();</script>
+<style>
+:root{--bg:#0B0912;--bg2:#171320;--ink:#F5EFE3;--ink2:#CFC5D8;--faint:#857D97;--line:rgba(241,234,221,.14);--line2:rgba(241,234,221,.30);
+--gold:#E1C48C;--pink:#EC4C8C;--green:#8CCB55;--teal:#6FC3B2;--violet:#C08BD6;--sky:#5F94D0;--coral:#F2681E;--amber:#E8A857;
+--paper:#191424;--serif:'ABChanel Corpo 2022','Fraunces',Georgia,serif;--sans:'ABChanel Corpo 2022','Jost','Avenir Next',Avenir,'Segoe UI',sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+--stars:radial-gradient(1.4px 1.4px at 8% 18%,rgba(255,255,255,.85),transparent),radial-gradient(1.2px 1.2px at 22% 62%,rgba(255,255,255,.55),transparent),radial-gradient(1px 1px at 34% 30%,rgba(255,255,255,.65),transparent),radial-gradient(1.3px 1.3px at 47% 78%,rgba(255,255,255,.5),transparent),radial-gradient(1px 1px at 58% 22%,rgba(255,255,255,.7),transparent),radial-gradient(1.5px 1.5px at 66% 54%,rgba(255,255,255,.6),transparent),radial-gradient(1px 1px at 74% 84%,rgba(255,255,255,.45),transparent),radial-gradient(1.2px 1.2px at 82% 38%,rgba(255,255,255,.7),transparent),radial-gradient(1px 1px at 90% 68%,rgba(255,255,255,.5),transparent),radial-gradient(1.4px 1.4px at 15% 88%,rgba(255,255,255,.55),transparent),radial-gradient(1px 1px at 40% 12%,rgba(255,255,255,.6),transparent),radial-gradient(1px 1px at 95% 14%,rgba(255,255,255,.55),transparent)}
+*{box-sizing:border-box}
+html{background:#050409}
+body{margin:0;font:300 16px/1.6 var(--sans);color:var(--ink);background:#050409;-webkit-font-smoothing:antialiased}
+:root{--pad:56px;--maxw:1120px}
+html,body{overflow-x:hidden}
+.page{padding:0}
+.hero,section,footer,.toc{--g:max(var(--pad),calc((100% - var(--maxw)) / 2));padding-left:var(--g)!important;padding-right:var(--g)!important}
+b,strong{font-weight:500;color:var(--ink)}
+/* hero */
+.hero{position:relative;isolation:isolate;overflow:hidden;margin:0;padding:56px 52px 52px;border-bottom:1px solid var(--line);
+ background:radial-gradient(70% 90% at 92% 0%,color-mix(in srgb,var(--gold) 26%,transparent),transparent 60%),var(--stars),radial-gradient(140% 120% at 50% 0%,#100B19,var(--bg) 60%)}
+.hero .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:56px}
+.wm{width:150px;color:var(--ink)}.wm svg{display:block;width:100%;height:auto}
+.cob{display:flex;align-items:center;gap:18px}.cob img{display:block}.cob .sep{width:1px;height:34px;background:var(--line2)}
+.kick{font:500 12px/1 var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin:0 0 14px}
+.hero h1{font:560 44px/1.1 var(--serif);margin:0 0 14px;max-width:18ch;letter-spacing:-.005em}
+.hero h1 em{font-style:italic;font-weight:450;color:var(--gold)}
+.hero .sub{font-size:18px;color:var(--ink2);max-width:54ch;margin:0 0 26px}
+.chips{max-width:640px;display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:400 12.5px/1 var(--mono);letter-spacing:.02em;color:var(--ink2);border:1px solid var(--line2);padding:7px 12px;border-radius:99px;background:rgba(11,9,18,.5)}
+.chip i{font-style:normal;color:var(--gold);margin-right:6px}
+.orb{position:absolute;border-radius:50%;z-index:-1;box-shadow:inset -14px -17px 47px rgba(0,0,0,.55)}
+.orb::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 17px 16px 39px rgba(255,255,255,.14)}
+.o-amber{background:radial-gradient(circle at 34% 30%,#FBE0AE,#E8A857 46%,#7e551f 82%)}
+.o-violet{background:radial-gradient(circle at 34% 30%,#ECCBF6,#C08BD6 46%,#5b3670 82%)}
+.o-magenta{background:radial-gradient(circle at 34% 30%,#FBA8CE,#EC4C8C 46%,#7c1d45 82%)}
+.o-green{background:radial-gradient(circle at 34% 30%,#C8F09A,#8CCB55 42%,#3C6B24 78%,#1d3512)}
+.o-blue{background:radial-gradient(circle at 34% 30%,#BCDAF4,#5F94D0 46%,#23446e 82%)}
+.ring{position:absolute;left:50%;top:50%;width:190%;height:44%;transform:translate(-50%,-50%) rotate(-24deg);border:2px solid rgba(240,230,210,.5);border-radius:50%}
+
+/* ===== mode clair : ivoire couture ===== */
+html,body{transition:background-color .35s}
+.lt{display:none!important}
+:root[data-mode="light"]{--bg:#FFFCF7;--bg2:#F4EEE4;--ink:#15111C;--ink2:#3E3749;--faint:#7A7187;--line:rgba(21,17,28,.10);--line2:rgba(21,17,28,.20);
+--gold:#9C7633;--pink:#C2306D;--green:#4E8A25;--teal:#21806F;--violet:#8A4FA6;--sky:#2F64A3;--coral:#C9500F;--amber:#A86E1E;--paper:#FFFFFF;
+--stars:radial-gradient(1.4px 1.4px at 8% 18%,rgba(156,118,51,.55),transparent),radial-gradient(1.2px 1.2px at 22% 62%,rgba(21,17,28,.22),transparent),radial-gradient(1px 1px at 34% 30%,rgba(156,118,51,.45),transparent),radial-gradient(1.3px 1.3px at 47% 78%,rgba(21,17,28,.2),transparent),radial-gradient(1px 1px at 58% 22%,rgba(156,118,51,.5),transparent),radial-gradient(1.5px 1.5px at 66% 54%,rgba(21,17,28,.18),transparent),radial-gradient(1.2px 1.2px at 82% 38%,rgba(156,118,51,.45),transparent),radial-gradient(1px 1px at 95% 14%,rgba(21,17,28,.2),transparent);color-scheme:light}
+:root[data-mode="light"] .dk{display:none!important}
+:root[data-mode="light"] .lt{display:block!important}
+:root[data-mode="light"],:root[data-mode="light"] body{background:#EDE6DA}
+:root[data-mode="light"] .hero{background:radial-gradient(60% 85% at 92% 0%,rgba(232,168,87,.30),transparent 62%),radial-gradient(45% 70% at 0% 100%,rgba(192,139,214,.16),transparent 65%),var(--stars),linear-gradient(180deg,#FFFDF9,#F6EFE3)}
+:root[data-mode="light"] section{background:radial-gradient(60% 80% at 100% 0%,color-mix(in srgb,var(--ac) 11%,transparent),transparent 60%),var(--bg)}
+:root[data-mode="light"] .toc a{background:#FFFCF7}
+:root[data-mode="light"] .toc a:hover{background:#F4EEE4}
+:root[data-mode="light"] .chip{background:rgba(255,255,255,.75)}
+:root[data-mode="light"] .card{background:#FFFFFF;box-shadow:inset 3px 0 0 var(--c,var(--ac)),0 10px 24px -18px rgba(60,40,20,.35)}
+:root[data-mode="light"] .steps span{background:#FFFFFF}
+:root[data-mode="light"] .steps span::before{color:#FFFFFF}
+:root[data-mode="light"] .ideas span{background:#FFFFFF}
+:root[data-mode="light"] .todo li{box-shadow:0 10px 24px -20px rgba(60,40,20,.35)}
+:root[data-mode="light"] .quote{background:linear-gradient(90deg,rgba(225,196,140,.22),rgba(225,196,140,.06))}
+:root[data-mode="light"] .orb{box-shadow:inset -12px -15px 40px rgba(60,30,10,.28),0 24px 40px -18px rgba(90,50,20,.45)}
+:root[data-mode="light"] .orb::after{box-shadow:inset 17px 16px 39px rgba(255,255,255,.35)}
+:root[data-mode="light"] .ring{border-color:rgba(21,17,28,.28)}
+:root[data-mode="light"] footer{background:#FFFCF7}
+/* bascule */
+.mode{position:fixed;top:16px;right:16px;z-index:50;display:flex;gap:2px;padding:3px;border:1px solid var(--line2);border-radius:99px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.mode button{all:unset;cursor:pointer;font:400 12.5px/1 var(--sans);letter-spacing:.04em;color:var(--faint);padding:7px 12px;border-radius:99px;transition:background .2s,color .2s}
+.mode button:hover{color:var(--ink)}
+.mode button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+/* sommaire */
+.toc{display:grid;grid-template-columns:repeat(5,1fr);gap:0;background:var(--bg);border-bottom:1px solid var(--line);margin:0}
+.toc a+a{border-left:1px solid var(--line)}
+.toc a{display:block;padding:16px 18px 18px;background:var(--bg);color:var(--ink2);text-decoration:none;font-size:13.5px;line-height:1.3;border-top:2px solid var(--ac)}
+.toc a:hover{background:var(--bg2);color:var(--ink)}
+.toc a span{display:block;font:italic 450 22px/1 var(--serif);color:var(--ac);margin-bottom:6px}
+/* sections */
+section{position:relative;margin:0;padding:56px 52px 60px;border-bottom:1px solid var(--line);background:radial-gradient(60% 80% at 100% 0%,color-mix(in srgb,var(--ac) 13%,transparent),transparent 60%),var(--bg)}
+.sh{display:flex;align-items:baseline;gap:22px;margin:0 0 22px}
+.sh .n{font:italic 450 64px/.9 var(--serif);color:transparent;-webkit-text-stroke:1.2px var(--ac)}
+.sh .k{font:500 11.5px/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--ac);margin:0 0 8px}
+.sh h2{font:560 28px/1.15 var(--serif);margin:0}
+.lead{font-size:17.5px;color:var(--ink2);margin:0 0 22px;max-width:70ch}
+.grid2,.grid3,.grid4{display:grid;gap:14px}.grid2{grid-template-columns:repeat(2,1fr)}.grid3{grid-template-columns:repeat(3,1fr)}.grid4{grid-template-columns:repeat(4,1fr)}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02)),var(--paper);border:1px solid var(--line2);box-shadow:inset 3px 0 0 var(--c,var(--ac));padding:16px 18px 16px 20px;font-size:15px;line-height:1.5;color:var(--ink2)}
+.card h3{font:500 15.5px/1.3 var(--sans);color:var(--ink);margin:0 0 6px}
+.card ul{margin:4px 0 0;padding-left:18px}.card li{margin:3px 0}.card li::marker{color:var(--c,var(--ac))}
+.card p{margin:0}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin:0 0 22px}
+.kpi{background:var(--bg2);padding:16px 18px}
+.kpi b{display:block;font:560 30px/1 var(--serif);color:var(--ac);margin-bottom:6px}
+.kpi span{font-size:13.5px;color:var(--ink2);line-height:1.35;display:block}
+.steps{display:flex;flex-wrap:wrap;gap:8px;counter-reset:s;margin:6px 0 18px}
+.steps span{counter-increment:s;font-size:13.5px;border:1px solid var(--line2);padding:7px 12px 7px 10px;border-radius:99px;color:var(--ink2);background:rgba(255,255,255,.03)}
+.steps span::before{content:counter(s);font:500 11px/1 var(--mono);color:var(--bg);background:var(--ac);border-radius:99px;display:inline-block;width:18px;height:18px;line-height:18px;text-align:center;margin-right:8px}
+.quote{border-left:3px solid var(--gold);background:var(--bg2);padding:18px 24px;font:italic 450 22px/1.4 var(--serif);color:var(--ink);margin:22px 0 0}
+.quote small{display:block;font:300 14px/1.4 var(--sans);font-style:normal;color:var(--faint);margin-top:8px}
+.trio .card{padding-top:14px}
+.trio .card h3{font:500 11.5px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--c);margin:0 0 12px}
+.rows{list-style:none;margin:0;padding:0}
+.rows li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--line);color:var(--ink)}
+.rows li:first-child{border-top:0}
+.rows li em{font:400 12px/1.6 var(--mono);font-style:normal;color:var(--faint);white-space:nowrap}
+.sub2{font:500 11.5px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--faint);margin:28px 0 12px}
+.debate{display:grid;grid-template-columns:repeat(2,1fr);gap:0 28px}
+.debate div{padding:12px 0;border-top:1px solid var(--line);font-size:15px;color:var(--ink2)}
+.debate div b{display:block;color:var(--ink);font-weight:500;margin-bottom:2px}
+.note{display:flex;gap:12px;align-items:flex-start;margin-top:18px;padding:12px 16px;border:1px dashed var(--line2);font-size:14.5px;color:var(--ink2)}
+.note .t{font:500 10.5px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--coral);border:1px solid var(--coral);padding:5px 8px;white-space:nowrap;margin-top:2px}
+.red .card h3{font:560 18px/1.25 var(--serif)}
+.red .card .num{font:italic 450 34px/1 var(--serif);color:var(--c);display:block;margin-bottom:8px}
+.ideas{display:flex;flex-wrap:wrap;gap:8px}
+.ideas span{font-size:14px;border:1px solid var(--line2);padding:7px 13px;border-radius:99px;color:var(--ink2)}
+.ideas span::before{content:"✦";color:var(--violet);margin-right:7px}
+.todo{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.todo li{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start;padding:14px 18px;background:var(--paper);border:1px solid var(--line2)}
+.todo li::before{content:"";width:18px;height:18px;border:1.5px solid var(--ac);margin-top:3px}
+.todo li b{display:block;font-weight:500}
+.todo li span{color:var(--ink2);font-size:14.5px}
+.cta{margin-top:22px;font-size:15.5px;color:var(--ink2)}
+.cta b{color:var(--gold)}
+footer{margin:0;padding:26px 52px;background:var(--bg);display:flex;justify-content:space-between;align-items:center;gap:20px;font-size:13px;color:var(--faint)}
+footer .pj{display:flex;gap:8px;flex-wrap:wrap}
+footer .pj span{border:1px solid var(--line2);padding:5px 10px;border-radius:99px;font:400 12px/1 var(--mono);color:var(--ink2)}
+/* responsive */
+body{overflow-wrap:break-word}
+.tblwrap,.grid2>*,.grid3>*,.grid4>*,.kpis>*,.debate>*{min-width:0}
+.hero h1{font-size:clamp(28px,5.4vw,44px)}
+.sh h2{font-size:clamp(21px,3.6vw,28px)}
+.sh .n{font-size:clamp(42px,8vw,64px)}
+.cob img{height:var(--h);width:auto}
+.kpi b{font-size:clamp(23px,3.2vw,30px);white-space:nowrap}
+@media (max-width:960px){
+ .grid4{grid-template-columns:repeat(2,1fr)}
+ :root{--pad:36px}
+ .hero .sub{max-width:calc(100% - 130px)}
+ .mode{top:auto;bottom:14px;right:14px;box-shadow:0 8px 24px -8px rgba(0,0,0,.35)}
+}
+@media (max-width:760px){
+ .grid3{grid-template-columns:1fr}
+ .kpis{grid-template-columns:repeat(2,1fr)}
+ .toc{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+ .toc::-webkit-scrollbar{display:none}
+ .toc a{flex:0 0 150px;scroll-snap-align:start}
+ .hero .sub{font-size:16.5px;max-width:none}
+ .chips{max-width:none}
+ .orb.o-violet{display:none}
+}
+@media (max-width:640px){
+ :root{--pad:20px}
+ .hero{padding-top:30px;padding-bottom:30px}
+ .hero .top{flex-wrap:wrap;gap:16px;margin-bottom:34px}
+ .wm{width:116px}
+ .cob{gap:12px}.cob img.lt,.cob img.dk{--s:.78;height:calc(var(--h) * var(--s))}
+ .hero .kick{font-size:10.5px;letter-spacing:.24em}
+ .orb.o-amber{width:80px!important;height:80px!important;right:-40px!important;top:60px!important}
+ .note{flex-direction:column;gap:8px}
+ .hero>span:not(.orb){width:76px!important;height:76px!important;right:14px!important;bottom:-40px!important}
+ .chip{font-size:11.5px;padding:6px 10px}
+ section{padding:28px 20px 30px}
+ .sh{gap:14px;margin-bottom:16px}
+ .lead{font-size:16px}
+ .grid2,.grid4,.debate{grid-template-columns:1fr}
+ .debate{gap:0}
+ .kpi{padding:14px}.kpi b{font-size:25px}.kpi span{font-size:12.5px}
+ .quote{font-size:18px;padding:14px 16px}
+ .todo li{padding:12px 14px;gap:10px;grid-template-columns:22px 1fr}
+ .ideas span,.steps span{font-size:13px}
+ footer{flex-direction:column;align-items:flex-start;padding:20px}
+ .mode button{padding:8px 11px}
+}
+@media (max-width:380px){
+ .hero h1{font-size:26px}
+ .kpis{grid-template-columns:1fr}
+ .toc a{flex-basis:132px}
+}
+/* texte long, code et tableaux (cours, notes) */
+.prose{max-width:72ch}
+.prose p{color:var(--ink2);margin:0 0 14px}
+.prose h3{font:560 21px/1.25 var(--serif);color:var(--ink);margin:30px 0 10px}
+.prose ul,.prose ol{color:var(--ink2);padding-left:20px;margin:0 0 14px}.prose li{margin:4px 0}.prose li::marker{color:var(--ac)}
+code{font:400 .88em/1.4 var(--mono);background:var(--bg2);border:1px solid var(--line);padding:1px 6px;border-radius:4px;color:var(--ink)}
+pre.code{margin:18px 0 0;padding:16px 20px;background:var(--bg2);border:1px solid var(--line2);box-shadow:inset 3px 0 0 var(--ac);font:400 13.5px/1.65 var(--mono);color:var(--ink);overflow-x:auto;white-space:pre;tab-size:4}
+pre.code .cm{color:var(--faint)}pre.code .kw{color:var(--violet)}pre.code .st{color:var(--green)}pre.code .nu{color:var(--amber)}
+.tblwrap{overflow-x:auto;margin:18px 0 0;border:1px solid var(--line2);background:var(--paper)}
+.tbl{width:100%;border-collapse:collapse;font-size:14.5px}
+.tbl th{font:500 11px/1.2 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ac);text-align:left;padding:12px 14px;border-bottom:1px solid var(--line2);white-space:nowrap}
+.tbl td{padding:11px 14px;border-top:1px solid var(--line);color:var(--ink2);vertical-align:top}
+.tbl td:first-child{color:var(--ink)}
+.tbl tr:first-child td{border-top:0}
+:root[data-mode="light"] pre.code{background:#FFFFFF}
+@media print{.mode{display:none}html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}section,.hero{break-inside:avoid-page}.toc{display:none}}
+
+.org{font:500 12px/1 var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--ink2)}
+.org b{color:var(--gold);font-weight:500}
+</style><style id="i18n">.mode .msep{width:1px;align-self:stretch;margin:4px 3px;background:var(--line2)}.mode button[data-l]{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;padding-left:10px;padding-right:10px}</style>
+<style id="atelier">/* Companion components, built only on the template's variables (both modes). */
+.idea{font:italic 450 22px/1.45 var(--serif);color:var(--ink);border-left:3px solid var(--ac);padding:4px 0 4px 18px;margin:22px 0;max-width:62ch}
+.idea b{color:var(--ac);font-style:normal}
+.analogy{display:flex;gap:14px;align-items:flex-start;margin:18px 0;padding:14px 18px;border:1px solid var(--line2);border-radius:14px;background:color-mix(in srgb,var(--ac) 7%,transparent);max-width:78ch}
+.analogy::before{content:"≈";font:500 26px/1 var(--serif);color:var(--ac)}
+.analogy p{margin:0;color:var(--ink2)}
+.analogy b{color:var(--ink)}
+.demo{margin:22px 0 26px;border:1px solid var(--line2);border-radius:16px;background:var(--bg2);overflow:hidden}
+.demo>.dh{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:12px 18px;border-bottom:1px solid var(--line)}
+.demo>.dh b{font:500 11.5px/1.3 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--ac);margin-right:auto}
+.demo>.db{padding:18px}
+.demo>.dc{margin:0;padding:12px 18px 16px;border-top:1px solid var(--line);color:var(--ink2);font-size:14.5px}
+.demo button,.ctl button{font:400 13px/1 var(--sans);color:var(--ink);background:transparent;border:1px solid var(--line2);border-radius:99px;padding:7px 13px;cursor:pointer}
+.demo button:hover,.ctl button:hover{border-color:var(--ac);color:var(--ac)}
+.demo button.on{background:var(--ac);border-color:var(--ac);color:var(--bg)}
+.demo button:disabled{opacity:.35;cursor:default}
+.demo input[type=range]{accent-color:var(--ac);width:180px;max-width:100%}
+.demo input[type=text],.demo input[type=number],.demo select{font:400 14px/1.2 var(--mono);color:var(--ink);background:var(--bg);border:1px solid var(--line2);border-radius:8px;padding:7px 10px;max-width:100%}
+.demo label{font-size:13.5px;color:var(--ink2);display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ctl .cnt{font:400 12.5px/1 var(--mono);color:var(--faint);margin-left:4px}
+/* player */
+.pl{outline:none}
+.pl-stage{min-height:var(--plh,180px);display:flex;flex-direction:column;justify-content:center;gap:12px}
+.pl-cap{margin:14px 0 0;padding-top:12px;border-top:1px dashed var(--line2);color:var(--ink2);font-size:15px;min-height:3.2em}
+.pl-cap b{color:var(--ink)}
+.pl-dots{display:flex;gap:5px;flex-wrap:wrap;margin-left:6px}
+.pl-dots i{width:7px;height:7px;border-radius:50%;background:var(--line2);cursor:pointer}
+.pl-dots i.on{background:var(--ac)}
+.fadein{animation:ccfade .45s ease}
+@keyframes ccfade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+/* bricks */
+.bricks{display:flex;flex-wrap:wrap;align-items:stretch;gap:10px 0}
+.bricks .row{display:flex;flex-wrap:wrap;align-items:stretch;gap:10px 0;width:100%}
+.bk{position:relative;min-width:120px;max-width:230px;flex:1 1 140px;padding:10px 12px 11px;border:1px solid var(--line2);border-radius:12px;background:var(--bg);transition:opacity .3s,box-shadow .3s,border-color .3s,transform .3s}
+.bk .kd{display:block;font:500 9.5px/1.2 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--faint);margin-bottom:4px}
+.bk .tt{display:block;font:400 13.5px/1.3 var(--mono);color:var(--ink);word-break:break-word}
+.bk .ss{display:block;font-size:12.5px;line-height:1.35;color:var(--ink2);margin-top:4px}
+.bk.fn{border-color:color-mix(in srgb,var(--ac) 60%,transparent);background:color-mix(in srgb,var(--ac) 9%,var(--bg))}
+.bk.fn .kd{color:var(--ac)}
+.bk.data{border-style:dashed}
+.bk.test{border-color:color-mix(in srgb,var(--green) 60%,transparent)}.bk.test .kd{color:var(--green)}
+.bk.store{border-color:color-mix(in srgb,var(--violet) 60%,transparent)}.bk.store .kd{color:var(--violet)}
+.bk.ext{border-color:color-mix(in srgb,var(--sky) 60%,transparent)}.bk.ext .kd{color:var(--sky)}
+.bk.bad{border-color:var(--coral)}.bk.bad .kd{color:var(--coral)}
+.arw{flex:0 0 26px;display:flex;align-items:center;justify-content:center;color:var(--faint);font:400 18px/1 var(--sans);transition:color .3s}
+.bricks.playing .bk{opacity:.32}
+.bricks.playing .bk.lit{opacity:1;transform:translateY(-2px);box-shadow:0 0 0 2px var(--ac),0 12px 28px -16px var(--ac)}
+.bricks.playing .arw.lit{color:var(--ac)}
+@media (max-width:640px){.bk{max-width:none;flex-basis:100%}.arw{flex-basis:100%;height:18px;transform:rotate(90deg)}}
+/* source link */
+.nb{margin:18px 0 26px;border:1px solid color-mix(in srgb,var(--ac) 45%,transparent);border-radius:14px;padding:14px 18px;background:color-mix(in srgb,var(--ac) 6%,transparent)}
+.nb .nh{font:500 11px/1.3 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--ac);margin:0 0 8px}
+.nb dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 14px;margin:0;font-size:14.5px}
+.nb dt{color:var(--faint);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;padding-top:2px}
+.nb dd{margin:0;color:var(--ink2)}
+@media (max-width:640px){.nb dl{grid-template-columns:1fr}.nb dt{padding-top:6px}}
+/* annotated code */
+pre.code .mk{display:inline-block;min-width:1.5em;margin-left:10px;padding:0 5px;border-radius:99px;background:var(--ac);color:var(--bg);font-size:11px;line-height:1.5;text-align:center}
+ol.annot{margin:10px 0 22px;padding-left:0;list-style:none;counter-reset:a;max-width:78ch}
+ol.annot li{counter-increment:a;position:relative;padding-left:34px;margin:7px 0;color:var(--ink2);font-size:15px}
+ol.annot li::before{content:counter(a);position:absolute;left:0;top:1px;min-width:1.5em;padding:0 5px;border-radius:99px;background:var(--ac);color:var(--bg);font:400 11px/1.6 var(--mono);text-align:center}
+/* small tables, chips, charts */
+.mini{font-size:13px;color:var(--faint)}
+.mono{font-family:var(--mono)}
+.tag{display:inline-block;font:400 11.5px/1.5 var(--mono);padding:1px 8px;border-radius:99px;border:1px solid var(--line2);color:var(--ink2)}
+.tag.ok{border-color:var(--green);color:var(--green)}.tag.ko{border-color:var(--coral);color:var(--coral)}.tag.hl{border-color:var(--ac);color:var(--ac)}
+svg.ch{width:100%;height:auto;display:block;overflow:visible}
+svg.ch text{font:400 11px var(--sans);fill:var(--faint)}
+svg.ch .lab{fill:var(--ink2);font-size:12px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink2);margin-top:8px}
+.legend span::before{content:"";display:inline-block;width:18px;height:0;border-top:2.5px solid var(--lc);margin-right:7px;vertical-align:.25em}
+.legend span.d::before{border-top-style:dashed}
+.cells{display:flex;flex-wrap:wrap;gap:4px}
+.cells i{font:normal 400 12.5px/1 var(--mono);min-width:26px;padding:6px 6px;text-align:center;border:1px solid var(--line2);border-radius:6px;color:var(--ink2);transition:all .25s}
+.cells i.on{background:var(--ac);border-color:var(--ac);color:var(--bg)}
+.cells i.bad{border-color:var(--coral);color:var(--coral)}
+.cells i.ok{border-color:var(--green);color:var(--green)}
+.recap{display:grid;gap:10px;margin:18px 0}
+.recap div{display:grid;grid-template-columns:56px 1fr;gap:14px;align-items:start;padding:12px 16px;border:1px solid var(--line);border-radius:12px}
+.recap div b{font:italic 450 22px/1 var(--serif);color:var(--ac)}
+.recap div span{color:var(--ink2)}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:760px){.twocol{grid-template-columns:1fr}}
+.qa{display:grid;gap:12px;margin:18px 0}
+.qa details{border:1px solid var(--line);border-radius:14px;padding:14px 18px;background:var(--bg2)}
+.qa summary{cursor:pointer;font-weight:500;color:var(--ink)}
+.qa summary::marker{color:var(--gold)}
+.qa details p{margin:10px 0 0;color:var(--ink2)}
+.demo .kpis{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.nb code{overflow-wrap:anywhere}
+.envrow{display:grid;grid-template-columns:110px 1fr 170px;gap:6px 14px;align-items:center}
+.envrow input[type=range]{width:100%}
+.envrow .bar{grid-column:2/4}
+@media (max-width:640px){.demo>.db{overflow-x:auto}.envrow{grid-template-columns:1fr}.envrow .bar{grid-column:auto}}
+
+.stchip{display:inline-block;font:500 11px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--c);border:1px solid var(--c);border-radius:99px;padding:6px 10px;margin-bottom:10px}
+.chain{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:4px}
+.chain span{font:400 12px/1 var(--sans);padding:6px 10px;border-radius:99px;border:1px solid var(--line2);color:var(--faint)}
+.chain span.done{color:var(--ink2)}
+.chain span.on{background:var(--ac);border-color:var(--ac);color:var(--bg);font-weight:500}
+.modtag{font:400 12.5px/1.3 var(--mono);color:var(--ac)}
+.modtag::before{content:"qui le fait · ";font-family:var(--sans);color:var(--faint)}
+.pl-stage pre.code{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.rp{display:grid;grid-template-columns:1fr 1.5fr;gap:14px}
+.rp .pan{border:1px solid var(--line2);border-radius:12px;padding:10px 12px;transition:opacity .3s}
+.rp .pan.dim{opacity:.38}
+.rp .pan>b{display:block;font:500 11px/1.3 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--ac);margin-bottom:8px}
+.rp .cols{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rp .cols i{display:block;font:normal 500 10px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--faint);margin:2px 0 6px}
+.fl{border:1px solid var(--line2);border-radius:8px;padding:6px 8px;margin:0 0 6px;background:var(--bg);transition:all .3s}
+.fl code{display:block;background:none;border:0;box-shadow:none;padding:0;font:500 12.5px/1.3 var(--mono);color:var(--ink);overflow-wrap:anywhere}
+.fl small{display:block;font-size:11.5px;color:var(--faint);line-height:1.3}
+.fl.bad{border-color:var(--coral);background:color-mix(in srgb,var(--coral) 14%,var(--bg))}
+.fl.ok{border-color:var(--green);background:color-mix(in srgb,var(--green) 14%,var(--bg))}
+.fl.active{border-color:var(--sky);background:color-mix(in srgb,var(--sky) 14%,var(--bg))}
+.fl.new{border-style:dashed}
+@media (max-width:700px){.rp,.rp .cols{grid-template-columns:1fr}}
+table.axes td:nth-child(3){transition:filter .3s,opacity .3s}
+table.axes:not(.reveal) td:nth-child(3){filter:blur(5px);opacity:.5;user-select:none}
+.legendst{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--ink2);margin:8px 0 0}
+.legendst span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;border:1px solid var(--c);background:color-mix(in srgb,var(--c) 18%,transparent)}
+.brk .card h3 b{font:italic 450 24px/1 var(--serif);color:var(--c);margin-right:8px}
+.brk .card .done{margin-top:10px;padding-top:8px;border-top:1px solid var(--line);font-size:14px;color:var(--ink2)}
+.brk .card .done::before{content:"C'est fait quand ";color:var(--c);font-weight:500}
+.skip{display:flex;flex-wrap:wrap;gap:6px}
+.skip span{font-size:13px;padding:5px 11px;border:1px solid var(--line2);border-radius:99px;color:var(--ink2)}
+details.more{margin:10px 0;border:1px solid var(--line2);border-radius:12px;padding:0 16px;max-width:82ch}
+details.more>summary{cursor:pointer;list-style:none;padding:13px 0;font:500 14.5px/1.4 var(--sans);color:var(--ink)}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::before{content:"+";display:inline-block;width:1.2em;color:var(--ac)}
+details.more[open]>summary::before{content:"−"}
+details.more[open]{padding-bottom:14px}
+details.more p{margin:0;color:var(--ink2)}
+details.more p.q{margin-bottom:8px;color:var(--ink)}
+.todo2{list-style:none;padding:0;margin:12px 0;max-width:82ch}
+.todo2 li{position:relative;padding:6px 0 6px 30px;color:var(--ink2)}
+.todo2 li::before{content:"";position:absolute;left:0;top:9px;width:16px;height:16px;border:1.5px solid var(--ac);border-radius:4px}
+pre.code{font-variant-ligatures:none}
+
+.term{all:unset;cursor:help;border-bottom:1.5px dotted var(--ac,var(--gold));color:inherit}
+.term:hover,.term:focus-visible{color:var(--ac,var(--gold));outline:none}
+#gloss{position:absolute;z-index:80;max-width:min(360px,88vw);background:var(--bg2);border:1px solid var(--line2);border-radius:12px;padding:12px 14px;
+ box-shadow:0 18px 40px -18px rgba(0,0,0,.6);font-size:14px;line-height:1.45;color:var(--ink2)}
+#gloss b{display:block;color:var(--ink);font-weight:500;margin-bottom:4px}
+#gloss[hidden]{display:none}
+:root[data-mode="light"] #gloss{background:#FFFCF7}
+.ctx{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;max-width:82ch;margin:0 0 18px;padding:12px 16px;border:1px solid var(--line2);border-left:3px solid var(--ac);border-radius:10px;font-size:14.5px}
+.ctx dt{font:500 11px/1.9 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--ac)}
+.ctx dd{margin:0;color:var(--ink2)}
+.io{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;margin:6px 0 8px;color:var(--ink2)}
+.io span b{font-weight:500;color:var(--ac)}
+.badge{display:inline-block;font:500 10.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;padding:5px 8px;border-radius:99px;border:1px solid currentColor;margin-left:8px;vertical-align:2px}
+.badge.here{color:var(--green)}.badge.next{color:var(--amber)}.badge.mvp{color:var(--sky)}
+.map3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.map3 .colh{font:500 10.5px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--faint);margin:0 0 8px}
+.addh{font:500 15px/1.3 var(--sans);color:var(--ink);margin:0 0 10px}
+.chainwrap{max-width:1080px;margin:6px 0 20px;display:flex;flex-direction:column;gap:14px;overflow-x:auto;padding-bottom:4px}
+.chainrow{display:flex;align-items:stretch;gap:0;min-width:max-content}
+.cnode{border:1px solid var(--line2);border-radius:10px;padding:9px 12px;background:var(--bg);min-width:120px}
+.cnode code{display:block;background:none;border:0;box-shadow:none;padding:0;font:500 13px var(--mono);color:var(--ink)}
+.cnode small{display:block;font-size:12px;color:var(--faint);margin-top:3px}
+.cnode.ghost{border-style:dashed;opacity:.7}
+.cedge{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:0 14px 0 10px;min-width:110px;text-align:center}
+.cedge::after{content:"";position:absolute;left:4px;right:4px;top:50%;border-top:1.5px solid var(--ac)}
+.cedge::before{content:"";position:absolute;right:2px;top:calc(50% - 5px);border-left:8px solid var(--ac);border-top:5px solid transparent;border-bottom:5px solid transparent}
+.cedge code{position:relative;top:-12px;background:none;border:0;box-shadow:none;padding:0;font:500 12.5px var(--mono);color:var(--ac)}
+.cedge small{position:relative;top:10px;font-size:11.5px;color:var(--ink2)}
+.fl.new{border-color:var(--green);border-style:dashed;background:color-mix(in srgb,var(--green) 12%,var(--bg))}
+@media (max-width:700px){.map3{grid-template-columns:1fr}}
+
+.tline{list-style:none;margin:6px 0 22px;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;max-width:1080px}
+.tline li{border-top:2px solid var(--ac);padding:10px 4px 0;font-size:13.5px;color:var(--ink2);line-height:1.4}
+.tline li b{display:block;font:500 13px var(--mono);color:var(--ac);margin-bottom:4px}
+.repomap{width:100%;height:auto;display:block}
+.repomap .fbox rect{fill:var(--bg);stroke:var(--line2);stroke-width:1.4;transition:stroke .2s,fill .2s}
+.repomap .fbox{cursor:pointer;outline:none}
+.repomap .fbox:hover rect,.repomap .fbox:focus-visible rect,.repomap .fbox.on rect{stroke:var(--ac);fill:color-mix(in srgb,var(--ac) 12%,var(--bg))}
+.repomap .fn{font:500 13px var(--mono);fill:var(--ink)}.repomap .fs{font:12px var(--sans);fill:var(--faint)}
+.repomap .arr{fill:none;stroke:var(--ink2);stroke-width:1.4;opacity:.75}.repomap .arr.ext{stroke-dasharray:5 4;stroke:var(--amber)}
+.repomap .ah{fill:var(--ink2)}.repomap .colh2{font:500 12px var(--sans);letter-spacing:.2em;fill:var(--faint)}
+.finfo{margin-top:12px;padding:12px 14px;border-left:3px solid var(--ac);background:color-mix(in srgb,var(--ac) 8%,transparent);font-size:14.5px;color:var(--ink2);min-height:3.2em}
+.finfo b{display:block;color:var(--ink);font:500 14px var(--mono);margin-bottom:4px}
+.dms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:1080px}
+.dm .dmc{margin:0 0 6px;font-size:13.5px;color:var(--ac)}
+.dm pre.code{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12.5px}
+.dm pre.cmd{border-bottom:1px solid var(--line);opacity:.85}
+.dm:last-child{grid-column:1/-1}
+.gram{display:grid;grid-template-columns:1.6fr 1fr;gap:18px;max-width:1080px}
+.gh{margin:0 0 8px;font:500 11px var(--sans);letter-spacing:.2em;text-transform:uppercase}.gh.ok{color:var(--green)}.gh.no{color:var(--amber)}
+.gc{display:flex;flex-wrap:wrap;gap:6px}.gc span{font:12.5px var(--mono);font-variant-ligatures:none;padding:5px 10px;border-radius:99px;border:1px solid}
+.gc.ok span{border-color:color-mix(in srgb,var(--green) 60%,transparent);color:var(--ink)}.gc.no span{border-color:color-mix(in srgb,var(--amber) 60%,transparent);border-style:dashed;color:var(--ink2)}
+.tgs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:1080px}
+.tg{border:1px solid var(--line2);border-radius:10px;padding:10px 12px}
+.tgh{display:flex;justify-content:space-between;font-size:14px}.tgh span{color:var(--faint);font-size:12.5px}
+.tgb{height:6px;background:var(--line);border-radius:3px;margin:8px 0}.tgb i{display:block;height:100%;background:var(--green);border-radius:3px}
+.tg p{margin:0;font-size:12.5px;color:var(--ink2);line-height:1.4}
+@media (max-width:820px){.tline,.dms,.gram,.tgs{grid-template-columns:1fr}}
+
+.repomap .fbox.ghost rect{stroke-dasharray:5 4;fill:transparent}
+.repomap .fbox.ghost .fn{fill:var(--ink2)}
+.tline.n2{grid-template-columns:repeat(2,minmax(0,1fr))}.tline.n3{grid-template-columns:repeat(3,minmax(0,1fr))}.tline.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.dms.one .dm{grid-column:1/-1}
+
+.quiz{border:1px solid var(--line2);border-radius:14px;background:var(--bg2);padding:18px 20px;max-width:1080px;margin:8px 0 18px}
+:root[data-mode="light"] .quiz{background:#FFFCF7}
+.qhead{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 14px}
+.qhead .qn{font:500 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--ac)}
+.qdots{display:flex;gap:6px}
+.qdots button{all:unset;cursor:pointer;width:26px;height:6px;border-radius:99px;background:var(--line2)}
+.qdots button.done{background:color-mix(in srgb,var(--ac) 55%,transparent)}
+.qdots button[aria-current="step"]{background:var(--ac)}
+.qdots button:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+.qstep[hidden]{display:none}
+.qstep h3{font:500 20px/1.25 var(--sans);color:var(--ink);margin:0 0 14px;outline:none}
+.qblk{margin:0 0 14px;padding-left:14px;border-left:2px solid var(--line2)}
+.qblk .ql{display:block;font:500 10.5px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--faint);margin:2px 0 8px}
+.qblk p{margin:0 0 8px;color:var(--ink2);max-width:82ch}
+.qblk pre.code{margin:6px 0 10px;white-space:pre-wrap;overflow-wrap:anywhere}
+.qblk.ask{border-left-color:var(--ac)}
+.qblk.ask .ql{color:var(--ac)}
+.qq{font-weight:500;color:var(--ink)!important}
+.qopts{display:grid;gap:8px;margin:10px 0 0;max-width:86ch}
+.qopt{all:unset;box-sizing:border-box;display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;cursor:pointer;padding:10px 12px;border:1px solid var(--line2);border-radius:10px;background:var(--bg);color:var(--ink);font-size:14.5px;line-height:1.45}
+.qopt:hover{border-color:var(--ac)}
+.qopt:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.qopt .qlt{font:600 12px/26px var(--mono);text-align:center;border:1px solid var(--line2);border-radius:50%;width:26px;height:26px;color:var(--ink2)}
+.qopt .qlt{grid-row:1;grid-column:1}.qopt .tx{grid-row:1;grid-column:2}
+.qopt .fb{display:none;grid-row:2;grid-column:2;font-size:13.5px;color:var(--ink2);padding-top:6px;border-top:1px dashed var(--line2);margin-top:4px}
+.qopt[aria-pressed="true"] .fb{display:block}
+.qopt.yes[aria-pressed="true"]{border-color:var(--green);background:color-mix(in srgb,var(--green) 12%,var(--bg))}
+.qopt.yes[aria-pressed="true"] .qlt{border-color:var(--green);color:var(--green)}
+.qopt.no[aria-pressed="true"]{border-color:var(--coral);background:color-mix(in srgb,var(--coral) 10%,var(--bg))}
+.qopt.no[aria-pressed="true"] .qlt{border-color:var(--coral);color:var(--coral)}
+.qopt .fb b.v{font-weight:600}
+.qopt.yes .fb b.v{color:var(--green)}.qopt.no .fb b.v{color:var(--coral)}
+.qact{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0 4px}
+.qbtn{all:unset;cursor:pointer;font:500 13.5px/1 var(--sans);padding:10px 14px;border-radius:99px;border:1px solid var(--ac);color:var(--ink)}
+.qbtn.pri{background:color-mix(in srgb,var(--ac) 22%,transparent)}
+.qbtn:hover{background:color-mix(in srgb,var(--ac) 30%,transparent)}
+.qbtn:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.qbtn[disabled]{opacity:.4;cursor:default;background:none}
+.qhint{font-size:13px;color:var(--faint)}
+.qprop{margin:12px 0 0;padding:14px 16px;border:1px solid var(--line2);border-left:3px solid var(--ac);border-radius:10px;background:var(--bg)}
+.qprop[hidden]{display:none}
+.qprop>p{margin:12px 0 0;color:var(--ink2);max-width:82ch}
+.qprop pre.code{margin:10px 0 0}
+.qnav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line2)}
+.qcost{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 16px}
+.qcost span{font:500 13px/1 var(--sans);padding:8px 10px;border:1px solid var(--line2);border-radius:8px;color:var(--ink2)}
+.qcost span b{font:600 15px var(--mono);color:var(--ac);margin-right:6px}
+@media (prefers-reduced-motion:no-preference){.qprop:not([hidden]),.qopt .fb{animation:qin .25s ease}@keyframes qin{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}}
+
+.kfk{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 10px}
+.kfk span{font:500 12px/1 var(--sans);padding:7px 10px;border-radius:99px;border:1px solid var(--line2);color:var(--ink2)}
+.kfk span b{font-weight:600;color:var(--ac);margin-right:4px}
+.qbil{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0 14px}
+.qbil th,.qbil td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink2)}
+.qbil th{font:500 10.5px/1.2 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
+
+.tst{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 0 0;padding:8px 10px;border:1px dashed var(--line2);border-radius:8px;font-size:13px;color:var(--ink2)}
+.tst span b{font-weight:500;color:var(--ac);margin-right:4px}
+.pb{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:1080px;margin:6px 0 16px}
+.pb>div{border:1px solid var(--line2);border-radius:12px;padding:12px 14px}
+.pb h4{margin:0 0 8px;font:500 11px/1.2 var(--sans);letter-spacing:.18em;text-transform:uppercase}
+.pb .p h4{color:var(--green)}.pb .e h4{color:var(--amber)}
+.pb ul{margin:0;padding-left:18px;color:var(--ink2);font-size:14.5px}.pb li{margin:4px 0}
+.vd{display:inline-block;font:500 10.5px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;padding:5px 8px;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
+.vd.bug{color:var(--coral)}.vd.ok{color:var(--green)}.vd.tr{color:var(--amber)}
+.edg td pre.code{margin:0;font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere;padding:6px 8px}
+.edg td{vertical-align:top}
+.hyp{border:1px solid var(--line2);border-left:3px solid var(--ac);border-radius:12px;padding:14px 16px;max-width:1080px;margin:10px 0 16px}
+.hyp h4{margin:0 0 8px;font:500 16px/1.3 var(--sans);color:var(--ink)}
+.hyp pre.code{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12.5px}
+.hyp .ask{font-weight:500;color:var(--ink);margin:10px 0 4px}
+.cov{display:grid;gap:8px;max-width:900px;margin:8px 0 14px}
+.cov .r{display:grid;grid-template-columns:minmax(0,15em) 1fr 3.5em;gap:10px;align-items:center;font-size:13.5px}
+.cov .r code{background:none;border:0;box-shadow:none;padding:0;font:500 12.5px var(--mono);color:var(--ink);overflow-wrap:anywhere}
+.cov .bar{height:12px;background:var(--line);border-radius:99px;overflow:hidden}.cov .bar i{display:block;height:100%;border-radius:99px}
+.cov .r b{font:600 13px var(--mono);text-align:right;color:var(--ink2)}
+.cov .r small{grid-column:1/-1;margin-top:-4px;color:var(--faint);font-size:12px}
+.mot .card h3 small{display:block;font:400 12.5px/1.4 var(--sans);color:var(--faint);margin-top:2px}
+.mot .card pre.code{font-size:12px;margin:8px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+@media (max-width:820px){.tline.n2,.tline.n3,.tline.n4{grid-template-columns:1fr}}
+@media (max-width:700px){.pb{grid-template-columns:1fr}.cov .r{grid-template-columns:1fr 3.5em}.cov .r code{grid-column:1/-1}}
+
+.sguide{max-width:1080px}
+.sguide td:first-child{white-space:nowrap;font-weight:500;color:var(--ink)}
+.sguide td:last-child{color:var(--faint);font-size:13px}
+@media (max-width:700px){.sguide td:first-child{white-space:normal}}
+.tpl pre.code{white-space:pre;overflow-x:auto;font-size:12.5px}
+.copyrow{display:flex;gap:10px;align-items:center;margin:8px 0 0}
+.copyrow button{font:500 13px var(--sans);padding:9px 14px;border-radius:99px;border:1px solid var(--line2);background:none;color:var(--ink);cursor:pointer;min-height:40px}
+.copyrow button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.copyrow span{font-size:13px;color:var(--faint)}
+
+@media (min-width:900px){.page .toc{grid-template-columns:repeat(8,1fr)}}
+</style>
+</head><body>
+<div class="mode" role="group" aria-label="Thème" data-en-aria-label="Theme" translate="no"><button data-m="system" aria-label="Thème du système" title="Thème du système" data-en-aria-label="System theme" data-en-title="System theme">auto</button><button data-m="dark" aria-label="Mode sombre" title="Mode sombre" data-en-aria-label="Dark mode" data-en-title="Dark mode">☾</button><button data-m="light" aria-label="Mode clair" title="Mode clair" data-en-aria-label="Light mode" data-en-title="Light mode">☀</button><span class="msep i18n" aria-hidden="true"></span><button class="i18n" data-l="fr" lang="fr">FR</button><button class="i18n" data-l="en" lang="en">EN</button></div>
+<div class="page">
+<header class="hero">
+<span class="orb o-violet" style="width:200px;height:200px;right:calc(var(--g) - 118px);top:150px"></span>
+<span class="orb o-green" style="width:50px;height:50px;right:calc(var(--g) + 116px);top:118px"></span>
+<span style="position:absolute;width:116px;height:116px;right:calc(var(--g) - 10px);bottom:-54px;z-index:-1"><span class="orb o-amber" style="inset:0"></span><span class="ring"></span></span>
+<div class="top"><div class="org">TDLOG <b>·</b> Projet 10 · Text-to-SQL vérifié <b>·</b> dépôt <span translate="no" style="text-transform:none;letter-spacing:.04em;font-family:var(--mono)">TextToSQL</span></div></div>
+<p class="kick">Séance 8 · tests · lundi 7 décembre</p>
+<h1>De votre code <em>à vos tests</em></h1>
+<p class="sub">Une page faite pour votre projet, à parcourir en équipe en attendant mon passage. Les mots soulignés en pointillés s'expliquent d'un clic.</p>
+<div class="chips"><span class="chip"><i>①</i>Relire votre code</span><span class="chip"><i>②</i>Repérer ce qui se teste</span><span class="chip"><i>③</i>Placer les faux</span><span class="chip"><i>④</i>Jouer les ajouts</span><span class="chip"><i>⑤</i>Écrire votre stratégie de test</span></div>
+</header>
+<nav class="toc"><a href="#aujourdhui" style="--ac:var(--gold)"><span>01</span>Aujourd'hui</a><a href="#code" style="--ac:var(--coral)"><span>02</span>Votre code</a><a href="#flux" style="--ac:var(--teal)"><span>03</span>Le flux du MVP</a><a href="#tests" style="--ac:var(--sky)"><span>04</span>Vos tests</a><a href="#ajouts" style="--ac:var(--pink)"><span>05</span>Les ajouts</a><a href="#general" style="--ac:var(--violet)"><span>06</span>Généraliser</a><a href="#strategie" style="--ac:var(--green)"><span>07</span>Votre stratégie</a><a href="#marche" style="--ac:var(--amber)"><span>08</span>D'ici le 14/12</a></nav>
+<section id="aujourdhui" style="--ac:var(--gold)">
+<div class="sh"><div class="n">01</div><div><p class="k">Pour commencer</p><h2>Le projet, la séance, où vous en êtes</h2></div></div>
+<div class="prose">
+<h3>Le projet en trente secondes</h3>
+<p>Du <button type="button" class="term" data-t="text2sql">Text-to-SQL</button> vérifié. On pose une question en anglais sur une base de données (« Which customers live in France? »). Un <button type="button" class="term" data-t="llm">modèle de langage</button> propose une requête <button type="button" class="term" data-t="sql">SQL</button>. Mais on ne lui fait pas confiance : votre programme relit cette requête comme un compilateur. Le <button type="button" class="term" data-t="lexer">lexer</button> la découpe en <button type="button" class="term" data-t="token">jetons</button>, le <button type="button" class="term" data-t="parser">parser</button> vérifie qu'elle respecte une petite <button type="button" class="term" data-t="grammar">grammaire</button> et la range dans un <button type="button" class="term" data-t="ast">arbre</button>. Tout ce qui sort de la grammaire (un <code>DELETE</code>, un <code>;</code>) est refusé avec sa position. Ensuite, la requête acceptée est exécutée sur la base <button type="button" class="term" data-t="chinook">Chinook</button> ouverte en <button type="button" class="term" data-t="ro">lecture seule</button>, seconde barrière.</p>
+<h3>L'objectif de la séance</h3>
+<p>Réfléchir aux tests de <b>votre</b> code : ce qui se vérifie seul, en millisecondes (<button type="button" class="term" data-t="unit">tests unitaires</button>), ce qui demande un <button type="button" class="term" data-t="fake">faux</button> (le fichier, la base, le modèle, le réseau), ce qui ne se vérifie qu'en assemblant les morceaux (<button type="button" class="term" data-t="integ">tests d'intégration</button>), et les cas limites que personne n'a encore essayés. À 15h30, votre <code>DESIGN.md</code> contient votre <b>stratégie de test</b>, écrite avec le modèle de la section 07. Écrire les tests eux-mêmes n'est pas obligatoire aujourd'hui : ce qui compte, c'est d'avoir décidé <b>quoi</b> tester, <b>comment</b>, et <b>pourquoi</b>. Les fichiers de tests proposés dans cette page sont là si vous avez le temps.</p>
+<h3>Où vous en êtes</h3></div>
+<span class="stchip" style="--c:var(--amber)">Un cœur solide, à l'arrêt depuis le 23/11</span>
+<div class="prose"><p>Le 23/11, juste après la séance 7, vous avez poussé un lexer, un parser et un arbre très propres, avec <b>107 tests verts en 0,4 s</b> et 99 % des branches couvertes : les briques B et C sont faites. Mais plus rien depuis, une seule branche, aucune PR, pas de CI, <code>DESIGN.md</code> vide, et la brique D (<code>db.py</code>) n'est pas commencée. Aujourd'hui, vos tests vont trouver deux vrais défauts dans un code qui semble couvert à 99 %.</p></div>
+<div class="prose"><h3>En attendant mon passage</h3><p>Environ une heure, dans l'ordre :</p></div>
+<div class="steps"><span>Relire votre code et ce qui a changé depuis le 23/11 (5 min)</span><span>Le flux du MVP : à chaque étape, ce qui se teste et avec quel faux (10 min)</span><span>Vos tests : les faux, les cas limites, la surprise d'hypothesis, la couverture (15 min)</span><span>Les ajouts : quel test les aurait protégés (15 min)</span><span>Reconnaître les motifs de test du cours (5 min)</span><span><b>Votre stratégie de test</b>, avec le modèle de la section 07, dans <code>DESIGN.md</code>, commit (20 min)</span></div>
+<p class="idea">Votre aller-retour passe sur 18 arbres écrits à la main. Sur tous les arbres que votre type autorise, hypothesis le fait tomber en deux secondes, sur <code>-1</code>. <b>Le type de l'arbre promet plus que la grammaire ne sait écrire.</b></p>
+</section>
+<section id="code" style="--ac:var(--coral)">
+<div class="sh"><div class="n">02</div><div><p class="k">Point de départ</p><h2>Ce que vous avez construit depuis le 23 novembre</h2></div></div>
+<dl class="ctx"><dt>Où on en est</dt><dd>Le 23 novembre, vous avez découpé le projet en lexer, parser, arbre et base, et fixé le contrat <code>Token</code>.</dd><dt>Objectif</dt><dd>Voir ce qui a changé depuis, sur la carte du dépôt, avec les vraies sorties de votre code.</dd></dl><ol class="tline n4"><li><b>09/11</b><span>Le dépôt, la page de présentation du projet</span></li><li><b>23/11, 13:06</b><span>Un seul commit : lexer, parser, arbre et 107 tests (805 lignes) ; <code>DESIGN.md</code> créé, mais vide</span></li><li><b>24/11 au 06/12</b><span>Aucun commit, une seule branche, aucune PR</span></li><li><b>aujourd'hui</b><span>Le cœur est fini et testé ; la base, la commande et le modèle restent à écrire</span></li></ol><div class="prose"><p><b>Tout votre code est arrivé le 23/11, juste après la séance 7, et plus rien depuis.</b> S'il y a du travail sur vos machines, poussez-le aujourd'hui sur une branche, même inachevé : cette page ne voit que <code>origin/main</code>.</p></div><div class="prose"><h3>La carte de votre dépôt</h3><p>Sur <code>origin/main</code>. Une flèche pleine par <code>import</code> ; en pointillés, ce qui est à écrire. <b>Le cœur ne dépend de rien</b> : aucune flèche ne sort de <code>t2s/</code> vers un fichier, une base ou le réseau. <b>Cliquez sur un fichier</b> pour voir ce qu'il fait.</p></div><div class="demo"><div class="db"><svg viewBox="0 0 900 496" class="repomap" role="img" aria-label="Les fichiers de origin/main, et qui importe qui"><defs><marker id="fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs><path d="M260,71 L328,71" class="arr" marker-end="url(#fa)"/><path d="M260,181 L328,181" class="arr" marker-end="url(#fa)"/><path d="M260,181 L295,181 L295,71 L328,71" class="arr" marker-end="url(#fa)"/><path d="M260,181 L295,181 L295,291 L328,291" class="arr" marker-end="url(#fa)"/><path d="M450,212 L450,258" class="arr" marker-end="url(#fa)"/><path d="M260,291 L295,291 L295,181 L328,181" class="arr ext" marker-end="url(#fa)"/><path d="M260,401 L295,401 L295,346 L760,346 L760,368" class="arr ext" marker-end="url(#fa)"/><g class="fbox" data-f="tl" tabindex="0" role="button" aria-label="tests/test_lexer.py"><rect x="20" y="40" width="240" height="62" rx="8"/><text x="32" y="66" class="fn">tests/test_lexer.py</text><text x="32" y="86" class="fs">119 lignes</text></g><g class="fbox" data-f="tp" tabindex="0" role="button" aria-label="tests/test_parser.py"><rect x="20" y="150" width="240" height="62" rx="8"/><text x="32" y="176" class="fn">tests/test_parser.py</text><text x="32" y="196" class="fs">167 lignes</text></g><g class="fbox ghost" data-f="cli" tabindex="0" role="button" aria-label="t2s/cli.py"><rect x="20" y="260" width="240" height="62" rx="8"/><text x="32" y="286" class="fn">t2s/cli.py</text><text x="32" y="306" class="fs">à écrire</text></g><g class="fbox ghost" data-f="db" tabindex="0" role="button" aria-label="t2s/db.py"><rect x="20" y="370" width="240" height="62" rx="8"/><text x="32" y="396" class="fn">t2s/db.py</text><text x="32" y="416" class="fs">à écrire · brique D</text></g><g class="fbox" data-f="lx" tabindex="0" role="button" aria-label="t2s/lexer.py"><rect x="330" y="40" width="240" height="62" rx="8"/><text x="342" y="66" class="fn">t2s/lexer.py</text><text x="342" y="86" class="fs">150 lignes</text></g><g class="fbox" data-f="ps" tabindex="0" role="button" aria-label="t2s/parser.py"><rect x="330" y="150" width="240" height="62" rx="8"/><text x="342" y="176" class="fn">t2s/parser.py</text><text x="342" y="196" class="fs">141 lignes</text></g><g class="fbox" data-f="nd" tabindex="0" role="button" aria-label="t2s/nodes.py"><rect x="330" y="260" width="240" height="62" rx="8"/><text x="342" y="286" class="fn">t2s/nodes.py</text><text x="342" y="306" class="fs">34 lignes</text></g><g class="fbox" data-f="pp" tabindex="0" role="button" aria-label="pyproject.toml"><rect x="640" y="40" width="240" height="62" rx="8"/><text x="652" y="66" class="fn">pyproject.toml</text><text x="652" y="86" class="fs">12 lignes</text></g><g class="fbox" data-f="dm" tabindex="0" role="button" aria-label="DESIGN.md"><rect x="640" y="150" width="240" height="62" rx="8"/><text x="652" y="176" class="fn">DESIGN.md</text><text x="652" y="196" class="fs">0 ligne</text></g><g class="fbox ghost" data-f="ci" tabindex="0" role="button" aria-label=".github/workflows"><rect x="640" y="260" width="240" height="62" rx="8"/><text x="652" y="286" class="fn">.github/workflows</text><text x="652" y="306" class="fs">absent</text></g><g class="fbox ghost" data-f="ch" tabindex="0" role="button" aria-label="chinook.sqlite"><rect x="640" y="370" width="240" height="62" rx="8"/><text x="652" y="396" class="fn">chinook.sqlite</text><text x="652" y="416" class="fs">absent du dépôt</text></g><text x="140" y="484" class="colh2" text-anchor="middle">tests, et ce qui manque</text><text x="450" y="484" class="colh2" text-anchor="middle">t2s · le cœur</text><text x="760" y="484" class="colh2" text-anchor="middle">le reste du dépôt</text></svg><div class="finfo" id="finfo" aria-live="polite"><b>Cliquez sur un fichier.</b></div></div></div><div class="prose"><h3>Ce qui marche, montré pour de vrai</h3><p>Lancé sur une copie de <code>origin/main</code> (Python 3.12.9) :</p></div><div class="dms"><div class="dm"><p class="dmc">Tous vos tests.</p><pre class="code cmd">$ python -m pytest -q</pre><pre class="code">107 passed in 0.39s</pre></div><div class="dm"><p class="dmc">Les critères B et C de la séance 7, et le message qui propose <code>&lt;&gt;</code>.</p><pre class="code cmd">$ parse(tokenize(...))   # trois requêtes</pre><pre class="code">SELECT #                      ErreurLexicale: position 7 : caractère non supporté : &#x27;#&#x27;
+SELECT FROM Customer          ParseError: token 1: expected a column or table name, got &#x27;FROM&#x27;
+SELECT a FROM t WHERE x != 3  ErreurLexicale: position 24 : &#x27;!=&#x27; n&#x27;est pas accepté, utiliser &#x27;&lt;&gt;&#x27;</pre></div><div class="dm"><p class="dmc">Une requête de votre MVP, découpée puis mise en arbre.</p><pre class="code cmd">$ python flow10.py   # écrit pour cette page</pre><pre class="code">tokens: 13
+   Token(type=&#x27;SELECT&#x27;, value=&#x27;SELECT&#x27;, pos=0)
+   Token(type=&#x27;IDENT&#x27;, value=&#x27;FirstName&#x27;, pos=7)
+   …
+   Token(type=&#x27;EOF&#x27;, value=&#x27;&#x27;, pos=73)
+parse -&gt; Select(columns=[&#x27;FirstName&#x27;, &#x27;LastName&#x27;], table=&#x27;Customer&#x27;, where=Comparison(column=&#x27;Country&#x27;, operator=&#x27;=&#x27;, value=&#x27;France&#x27;), limit=3)</pre></div><div class="dm"><p class="dmc">La couverture, branches comprises.</p><pre class="code cmd">$ python -m pytest -q --cov=t2s --cov-branch</pre><pre class="code">t2s/lexer.py    100%
+t2s/nodes.py    100%
+t2s/parser.py    99%   48-&gt;50
+TOTAL            99%</pre></div></div><div class="prose"><h3>Ce qui reste</h3><p>La brique D (<code>db.py</code>, Chinook en lecture seule), la commande, et <code>DESIGN.md</code>, vide alors que la grammaire est déjà écrite. Puis, après le MVP : <code>ORDER BY</code>, les jointures, le modèle, le vérificateur de schéma, la boucle de réparation.</p></div>
+</section>
+<section id="flux" style="--ac:var(--teal)">
+<div class="sh"><div class="n">03</div><div><p class="k">Étape 1 · le cas concret</p><h2>Le flux du MVP, et ce qui se teste à chaque étape</h2></div></div>
+<dl class="ctx"><dt>Où on en est</dt><dd>Vous avez revu votre code. Votre MVP : une requête SQL écrite à la main, découpée, mise en arbre, puis exécutée sur Chinook en lecture seule, ou refusée avec sa position.</dd><dt>Objectif</dt><dd>Suivre un vrai cas à travers chaque étape, et noter pour chacune ce qui se teste, si c'est un test unitaire ou d'intégration, et avec quel faux.</dd></dl>
+<div class="prose"><p>Une vraie réponse de modèle, puis une requête de votre MVP, passées dans votre code (Python 3.12.9, exécuté en préparant cette page). La dernière étape est une esquisse de <code>db.py</code> sur une base de trois clients. Avancez avec ▶ : avant chaque étape, devinez ce qui va sortir, et ce que vous testeriez.</p></div>
+<div class="prose"><p class="mini">Sous chaque étape : <b>qui le fait</b> (le fichier et la fonction), un badge qui dit si ce code existe déjà, et dans le cadre en pointillés <b>ce qui se teste</b>, le type de test et le faux. <span class="badge here">déjà dans votre code</span> <span class="badge mvp">à écrire pour le MVP</span> <span class="badge next">à écrire après le MVP</span></p></div>
+<div class="demo"><div class="dh"><b>Une question, du texte du modèle aux lignes</b></div><div class="db"><div data-frames="flow"></div></div></div>
+</section>
+<section id="tests" style="--ac:var(--sky)">
+<div class="sh"><div class="n">04</div><div><p class="k">Étape 2 · vos tests</p><h2>Ce qui se teste, avec quel faux, et ce qui manque</h2></div></div>
+<dl class="ctx"><dt>Où on en est</dt><dd>Vous avez vu, étape par étape, ce qui se teste dans le flux du MVP.</dd><dt>Objectif</dt><dd>Regarder vos tests comme le cours les regarde : ce qu'ils vérifient vraiment, ce qui se teste sans réseau ni fichier, où mettre les faux, quels cas limites manquent, et ce qu'en dit la couverture.</dd></dl><div class="prose"><h3>Ce que vos tests vérifient aujourd'hui</h3><p>Vos tests sont nombreux, rapides et précis : <b>107 tests en 0,4 s</b>, aucun au-dessus de 5 ms. Tous sont des <button type="button" class="term" data-t="unit">tests unitaires</button> en <button type="button" class="term" data-t="blackbox">boîte noire</button> sur vos deux fonctions publiques, <code>tokenize</code> et <code>parse</code>, rangés en tables <button type="button" class="term" data-t="param">paramétrées</button> : chaque opérateur, entier et décimal, chaîne vide, apostrophe doublée, mot-clé collé (<code>selection</code>), mot hors grammaire (<code>DELETE</code>). Les erreurs sont vérifiées <b>avec leur position et leur message exact</b>. Et vous avez déjà un <button type="button" class="term" data-t="roundtrip">aller-retour</button> (<code>to_sql</code> puis <code>parse</code>) et un test qui ferme la faille « le parser s'arrête trop tôt » (<code>SELECT a FROM t blabla</code>).</p></div><div class="dms one"><div class="dm"><p class="dmc">Vos tests, sur une copie de <code>origin/main</code>.</p><pre class="code cmd">$ python -m pytest -q -p no:cacheprovider</pre><pre class="code">........................................................................ [ 67%]
+...................................                                      [100%]
+107 passed in 0.39s</pre></div></div><div class="prose"><p>Aucun test ne dépend du réseau, d'un fichier ou de l'heure : tout votre code actuel est du <button type="button" class="term" data-t="core">cœur</button>. C'est rare, et c'est exactement ce qu'on veut. La question de cette séance est donc ailleurs : <b>ce que ces 107 exemples ne voient pas</b>, et comment tester les bords qui arrivent (la base, le modèle, la commande).</p></div><div class="prose"><h3>Ce qui se teste sans réseau ni fichier</h3><p>La règle du cours : le <button type="button" class="term" data-t="core">cœur</button> (le code qui calcule) se teste seul, en millisecondes, par des <button type="button" class="term" data-t="unit">tests unitaires</button> ; les bords (fichiers, base, réseau, modèle) se testent avec un <button type="button" class="term" data-t="fake">faux</button>, ou par quelques <button type="button" class="term" data-t="integ">tests d'intégration</button>.</p></div><div class="pb"><div class="p"><h4>cœur : se teste seul</h4><ul><li><code>tokenize</code> (lexer)</li><li><code>parse</code> (parser) et l'arbre</li><li><b>à écrire</b> : <code>parse_sql(texte)</code>, qui enchaîne les deux</li><li><b>à écrire</b> : le vérificateur (arbre + schéma → problèmes)</li><li><b>à écrire</b> : l'explication (arbre → français)</li><li><b>à écrire</b> : la boucle de réparation, si elle reçoit le modèle en paramètre</li></ul></div><div class="e"><h4>bords : demandent un faux</h4><ul><li><code>db.py</code> : un fichier SQLite, la lecture du schéma</li><li>le client du modèle : Ollama, en HTTP local</li><li><code>cli.py</code> : <code>argv</code>, l'écran</li><li>plus tard, la page web</li></ul></div></div><div class="prose"><p>Votre découpage vous donne une chance : tout ce qui décide (accepter, refuser, vérifier, expliquer) peut rester dans le cœur. Le piège à éviter : un vérificateur qui ouvre Chinook lui-même, ou une boucle de réparation qui appelle Ollama en dur. Ils deviendraient des bords, testables seulement avec la base ou le modèle.</p></div><div class="prose"><h3>Où vont les faux</h3><p>Les bords n'existent pas encore : c'est le bon moment pour décider où vont les <button type="button" class="term" data-t="fake">faux</button>. Trois frontières, trois faux. Le modèle : un <code>FakeLLM</code> qui rend une réponse écrite d'avance et note les questions reçues. La base : une petite base SQLite créée dans <button type="button" class="term" data-t="tmppath">tmp_path</button> par une <button type="button" class="term" data-t="fixture">fixture</button>, au lieu du vrai Chinook. La commande : <code>capsys</code> pour lire l'affichage. Ci-dessous, une fonction <code>answer(question, llm, db_path)</code> esquissée pour l'occasion autour de votre vrai <code>parse(tokenize(...))</code> :</p></div><pre class="code">class FakeLLM:
+    def __init__(self, reply): self.reply, self.questions = reply, []
+    def complete(self, question):
+        self.questions.append(question); return self.reply
+
+@pytest.fixture
+def tiny_chinook(tmp_path):
+    path = tmp_path / &quot;tiny.sqlite&quot;
+    with sqlite3.connect(path) as conn:
+        conn.execute(&quot;CREATE TABLE Customer (FirstName TEXT, LastName TEXT, Country TEXT)&quot;)
+        conn.executemany(&quot;INSERT INTO Customer VALUES (?, ?, ?)&quot;, [
+            (&quot;Camille&quot;, &quot;Bernard&quot;, &quot;France&quot;), (&quot;Marc&quot;, &quot;Dubois&quot;, &quot;France&quot;), (&quot;Luis&quot;, &quot;Rojas&quot;, &quot;Chile&quot;)])
+    return path
+
+def test_pipeline_runs_accepted_sql(tiny_chinook):
+    llm = FakeLLM(&quot;SELECT FirstName FROM Customer WHERE Country = &#x27;France&#x27;&quot;)
+    assert answer(&quot;Which customers live in France?&quot;, llm, tiny_chinook) == (&quot;rows&quot;, [(&quot;Camille&quot;,), (&quot;Marc&quot;,)])
+
+def test_pipeline_refuses_semicolon_from_model(tiny_chinook):
+    status, msg = answer(&quot;names?&quot;, FakeLLM(&quot;SELECT FirstName FROM Customer;&quot;), tiny_chinook)
+    assert status == &quot;refused&quot; and &quot;position 30&quot; in msg
+
+def test_database_itself_refuses_writes(tiny_chinook):
+    with open_read_only(tiny_chinook) as conn:          # mode=ro + PRAGMA query_only
+        with pytest.raises(sqlite3.OperationalError):
+            conn.execute(&quot;DELETE FROM Customer&quot;)</pre><div class="prose"><p class="mini">Exécuté en préparant cette page (Python 3.12.9) :</p></div><pre class="code">$ python -m pytest -q -p no:cacheprovider test_fakes.py
+...                                                                      [100%]
+3 passed in 0.91s</pre><div class="prose"><p>Message réel de SQLite en lecture seule : <code>OperationalError attempt to write a readonly database</code>. Le troisième test répond à la question préparée en séance 7, « comment prouver que la base est vraiment en lecture seule ? » : on vise la seconde barrière, sans passer par le parser. Et aucun de ces tests n'a besoin d'Ollama ni de Chinook : ils tourneront dans la <button type="button" class="term" data-t="ci">CI</button>.</p></div><div class="prose"><h3>Les tests qui manquent : les cas limites</h3><p>Les <button type="button" class="term" data-t="limits">conditions aux limites</button> révèlent ce que votre code suppose sans l'écrire. Chaque test ci-dessous écrit le comportement qu'on pense voulu ; il a été exécuté sur votre code. Un échec veut dire un bug, ou un contrat à trancher.</p></div><div class="tblwrap"><table class="tbl edg"><thead><tr><th>cas</th><th>ce que rend votre code</th><th>le test qui le fixe</th><th>aujourd'hui</th></tr></thead><tbody><tr><td>Entier de 4301 chiffres dans <code>WHERE</code></td><td><pre class="code">ValueError: Exceeds the limit (4300 digits)
+for integer string conversion: value has 4301 digits; …</pre></td><td><code>test_huge_number_is_a_documented_error</code></td><td><span class="vd bug">échoue : ValueError</span></td></tr><tr><td><code>LIMIT</code> de 5000 chiffres</td><td><pre class="code">ValueError: Exceeds the limit (4300 digits) …</pre></td><td>le même, deuxième ligne de la table</td><td><span class="vd bug">échoue : ValueError</span></td></tr><tr><td>Décimal de 400 chiffres</td><td><pre class="code">Comparison(column=&#x27;x&#x27;, operator=&#x27;=&#x27;, value=inf)</pre></td><td><code>test_huge_decimal_is_not_infinity</code></td><td><span class="vd bug">échoue : assert inf != inf</span></td></tr><tr><td><code>;</code> final (les modèles l'ajoutent)</td><td><pre class="code">ErreurLexicale: position 30 : caractère non supporté : &#x27;;&#x27;</pre></td><td><code>test_llm_habits_are_refused_with_position</code></td><td><span class="vd ok">passe : refus voulu, à confirmer</span></td></tr><tr><td><code>SELECT *</code>, nombre négatif, espace insécable</td><td><pre class="code">position 7 : &#x27;*&#x27;
+position 26 : &#x27;-&#x27;
+position 6 : &#x27;\xa0&#x27;</pre></td><td>la même table</td><td><span class="vd ok">passe : refusés avec la position</span></td></tr><tr><td>Identifiant accentué <code>prénom</code></td><td><pre class="code">ErreurLexicale: position 9 : caractère non supporté : &#x27;é&#x27;</pre></td><td>à écrire</td><td><span class="vd tr">à trancher : noms ASCII seulement ?</span></td></tr><tr><td>Unicode dans une chaîne</td><td><pre class="code">value=&#x27;Zoë 東京&#x27;</pre></td><td><code>test_unicode_in_string_is_kept</code></td><td><span class="vd ok">passe</span></td></tr><tr><td>Colonnes en double <code>SELECT a, a</code></td><td><pre class="code">Select(columns=[&#x27;a&#x27;, &#x27;a&#x27;], …)</pre></td><td><code>test_duplicate_columns_are_kept</code></td><td><span class="vd tr">à trancher : acceptées aujourd'hui</span></td></tr><tr><td><code>parse([])</code>, liste vide</td><td><pre class="code">IndexError: list index out of range</pre></td><td><code>test_parse_of_empty_list_is_index_error_today</code></td><td><span class="vd tr">à trancher : il manque parse_sql(texte)</span></td></tr><tr><td><code>ORDER BY</code>, prévu en séance 7</td><td><pre class="code">ParseError: token 4: expected end of query, got &#x27;ORDER&#x27;</pre></td><td>à écrire d'abord (<button type="button" class="term" data-t="tdd">TDD</button>)</td><td><span class="vd bug">échoue : pas encore dans la grammaire</span></td></tr></tbody></table></div><div class="prose"><p>Résultat du fichier d'essai : <code>3 failed, 7 passed in 0.41s</code>. Les trois échecs disent la même chose : <b>un très grand nombre sort du contrat</b>. Correction simple : dans <code>lire_nombre</code>, refuser un nombre trop long (<code>ErreurLexicale("nombre trop long", debut)</code>), ou, dans <code>value()</code> et <code>limit()</code>, attraper <code>ValueError</code> et lever <code>self.erreur(...)</code>. Le test ci-dessus devient alors votre premier <button type="button" class="term" data-t="nonreg">test de non-régression</button>.</p></div><div class="prose"><h3>La surprise trouvée par hypothesis</h3><p>Un <button type="button" class="term" data-t="unit">test unitaire</button> vérifie les exemples auxquels on a pensé. Un <button type="button" class="term" data-t="property">test de propriété</button> énonce une règle, et <button type="button" class="term" data-t="hypothesis">hypothesis</button> cherche des entrées qui la font tomber, en visant les <button type="button" class="term" data-t="limits">conditions aux limites</button> ; quand elle en trouve une, elle la <button type="button" class="term" data-t="shrink">réduit</button> au plus petit contre-exemple. Six propriétés ont été écrites sur votre code, en réutilisant <b>votre propre <code>to_sql</code></b> (300 à 2000 exemples chacune) : <code>2 failed, 4 passed in 2.35s</code>.</p></div><div class="tblwrap"><table class="tbl"><thead><tr><th>propriété</th><th>forme</th><th>résultat</th></tr></thead><tbody><tr><td>aller-retour <code>parse(tokenize(to_sql(arbre))) == arbre</code>, pour toute valeur que le type permet (<code>int | float | str</code>)</td><td><button type="button" class="term" data-t="roundtrip">aller-retour</button></td><td><span class="vd bug">échoue</span></td></tr><tr><td>le même, flottants positifs seulement</td><td>aller-retour</td><td><span class="vd bug">échoue</span></td></tr><tr><td>le même, restreint à ce que la grammaire sait écrire (entiers ≥ 0, chaînes quelconques)</td><td>aller-retour</td><td><span class="vd ok">passe</span></td></tr><tr><td>sur 2000 textes « presque SQL », seulement un <code>Select</code> ou l'une des deux erreurs</td><td><button type="button" class="term" data-t="invariant">invariant</button></td><td><span class="vd ok">passe</span></td></tr><tr><td>remplacer les espaces par tabulations ou retours à la ligne ne change pas l'arbre</td><td>invariant</td><td><span class="vd ok">passe</span></td></tr><tr><td><code>texte[pos:pos+len(value)] == value</code> pour chaque jeton</td><td><button type="button" class="term" data-t="oracle">oracle</button></td><td><span class="vd ok">passe</span></td></tr></tbody></table></div><div class="hyp"><h4>Surprise 1 · l'aller-retour casse sur -1</h4><pre class="code">def trees(values, limits):
+    where = st.none() | st.builds(Comparison, names, ops, values)
+    return st.builds(Select, st.lists(names, min_size=1, max_size=4), names, where, st.none() | limits)
+
+@given(trees(st.integers() | st.floats(allow_nan=False, allow_infinity=False) | st.text(), st.integers()))
+def test_round_trip_all_values(tree):
+    assert parse(tokenize(to_sql(tree))) == tree</pre><p class="ask">Votre <code>test_aller_retour</code> passe sur 18 arbres. Cette version, qui essaie tous les arbres que le type de <code>nodes.py</code> autorise, passe-t-elle ? Sinon, quel est le plus petit arbre qui la fait tomber ?</p><details class="more"><summary>Ce qu'a trouvé hypothesis</summary><pre class="code">FAILED test_properties.py::test_round_trip_all_values - t2s.lexer.ErreurLexic...
+
+tree=Select([&#x27;A&#x27;], &#x27;A&#x27;, Comparison(&#x27;A&#x27;, &#x27;=&#x27;, -1), None)
+t2s.lexer.ErreurLexicale: position 26 : caractère non supporté : &#x27;-&#x27;</pre><p>hypothesis a <button type="button" class="term" data-t="shrink">réduit</button> l'arbre au plus simple : une colonne <code>A</code>, une table <code>A</code>, et la valeur <code>-1</code>. <code>value: int | float | str</code> autorise -1, mais la grammaire ne sait pas l'écrire : pas de signe moins. Votre aller-retour ne pouvait pas le voir, car ses 18 arbres sont écrits à la main, et tous exprimables. <b>Un exemple choisi ne montre que ce qu'on pense déjà.</b></p></details></div><div class="hyp"><h4>Surprise 2 · et sur 1e+16, même en positif</h4><pre class="code">@given(trees(st.floats(min_value=0, allow_nan=False, allow_infinity=False), st.none()))
+def test_round_trip_nonnegative_floats(tree):
+    assert parse(tokenize(to_sql(tree))) == tree</pre><p class="ask">On retire les négatifs : seulement des flottants positifs ou nuls. Plus d'échec ?</p><details class="more"><summary>Ce qu'a trouvé hypothesis</summary><pre class="code">FAILED test_properties.py::test_round_trip_nonnegative_floats - t2s.lexer.Err...
+
+tree=Select([&#x27;A&#x27;], &#x27;A&#x27;, Comparison(&#x27;A&#x27;, &#x27;=&#x27;, 1e+16), None)
+t2s.lexer.ErreurLexicale: position 26 : nombre suivi de lettres</pre><p><code>str(1e16)</code> vaut <code>"1e+16"</code>, et votre lexer lit <code>1</code> suivi de la lettre <code>e</code>. <b>Le type de l'arbre promet plus que la grammaire ne sait écrire</b> (ni négatif, ni exposant). Le jour où le vérificateur ou la boucle de réparation fabriqueront des arbres, l'écart mordra. Deux réponses : resserrer le type et le vérifier (<code>Comparison.__post_init__</code>), ou élargir la grammaire ; et de toute façon corriger <code>to_sql</code> pour les flottants. À noter : hypothesis ne trouve pas le bug des 4301 chiffres (il ne génère pas de textes aussi longs). Les cas limites l'ont trouvé : <b>les deux méthodes se complètent</b>.</p></details></div><div class="prose"><h3>La couverture réelle</h3><p>La <button type="button" class="term" data-t="coverage">couverture</button> dit quelles lignes et quelles branches vos tests exécutent. Avec <code>--cov=t2s --cov-branch</code> :</p></div><div class="cov"><div class="r"><code>t2s/lexer.py</code><span class="bar"><i style="width:100%;background:var(--green)"></i></span><b>100 %</b></div><div class="r"><code>t2s/nodes.py</code><span class="bar"><i style="width:100%;background:var(--green)"></i></span><b>100 %</b></div><div class="r"><code>t2s/parser.py</code><span class="bar"><i style="width:99%;background:var(--green)"></i></span><b>99 %</b><small>une branche jamais prise, 48->50 : advance() appelé sur EOF, une garde qu'aucun chemin n'atteint</small></div></div><details class="more"><summary>La sortie complète</summary><pre class="code">$ python -m pytest -q -p no:cacheprovider --cov=t2s --cov-branch --cov-report term-missing
+Name              Stmts   Miss Branch BrPart  Cover   Missing
+-------------------------------------------------------------
+t2s/__init__.py       0      0      0      0   100%
+t2s/lexer.py        100      0     40      0   100%
+t2s/nodes.py         12      0      0      0   100%
+t2s/parser.py        74      0     16      1    99%   48-&gt;50
+-------------------------------------------------------------
+TOTAL               186      0     56      1    99%
+107 passed in 0.47s</pre></details><div class="prose"><p>Deux leçons. <b>100 % des instructions n'est pas 100 % des branches</b> : la seule branche manquante est une garde défensive ; un test direct (<code>Parser([Token("EOF", "", 0)]).advance()</code> deux fois) la couvre, ou vous l'acceptez en l'écrivant. Et surtout, <b>99 % n'a pas vu le bug des 4301 chiffres, ni -1</b> : chaque ligne de <code>value()</code> a tourné, mais jamais avec ces entrées. La couverture dit ce qui a été exécuté, pas ce qui a été vérifié.</p></div><div class="prose"><h3>Des tests à renforcer</h3><p>Répondez entre vous, puis dépliez.</p></div><details class="more"><summary><code>test_token_est_immuable</code> utilise <code>pytest.raises(Exception)</code> : est-ce assez précis ?</summary><p>Non : une faute de frappe qui lève <code>AttributeError</code> le ferait passer aussi. Visez l'erreur exacte : <code>pytest.raises(dataclasses.FrozenInstanceError)</code>.</p></details><details class="more"><summary><code>test_positions_croissantes</code> vérifie <code>positions == sorted(positions)</code>, sur une requête : que laisse-t-il passer ?</summary><p>Deux jetons à la même position, ou des positions fausses mais croissantes. La propriété « <code>texte[pos:]</code> commence par le jeton », sur des centaines de requêtes, est bien plus forte (elle passe).</p></details><details class="more"><summary><code>test_aller_retour</code> passe : protège-t-il le type de l'arbre ?</summary><p>Non, il donne une fausse assurance : ses 18 arbres sont tous exprimables. La même idée confiée à hypothesis trouve -1 et 1e+16 en quelques secondes.</p></details><details class="more"><summary>Vos tests comparent les messages d'erreur mot pour mot : changer « got » casse 21 tests. Faut-il les assouplir ?</summary><p>Non, c'est un choix défendable : ce message est le <button type="button" class="term" data-t="contract">contrat</button> avec le futur modèle, qui le lira dans la boucle de réparation. Mais écrivez-le dans <code>DESIGN.md</code>, pour que ces 21 échecs soient attendus le jour où vous le changerez.</p></details>
+</section>
+<section id="ajouts" style="--ac:var(--pink)">
+<div class="sh"><div class="n">05</div><div><p class="k">Étape 3 · mettre à l'épreuve</p><h2>Les ajouts, un par un : quel test les protège</h2></div></div>
+<dl class="ctx"><dt>Où on en est</dt><dd>Vous savez ce que vos tests vérifient, et ce qui leur manque.</dd><dt>Objectif</dt><dd>Pour chaque ajout prévu (ou déjà fait), trouver le test qui l'aurait protégé, ou qui le protégera : unitaire ou d'intégration, et avec quel faux.</dd></dl>
+<div class="prose"><p>Un test ne se décide pas après coup : il se choisit en même temps que l'ajout. Pour chaque ajout, le besoin, un exemple concret, puis <b>à vous de choisir le test</b>, avant de voir la proposition. Le bon test est souvent le plus petit qui aurait échoué.</p></div>
+<div class="quiz" id="quiz"><div class="qhead"><span class="qn"></span><div class="qdots"><button type="button" aria-label="Point de départ"></button><button type="button" aria-label="Ajout 1"></button><button type="button" aria-label="Ajout 2"></button><button type="button" aria-label="Ajout 3"></button><button type="button" aria-label="Ajout 4"></button><button type="button" aria-label="Ajout 5"></button><button type="button" aria-label="Bilan"></button></div></div><div class="qstep" data-label="Point de départ"><h3 tabindex="-1">Vos tests aujourd'hui</h3><div class="map3"><div><div class="colh">cœur (t2s/)</div><div class="fl "><code>t2s/lexer.py</code><small>jetons</small></div><div class="fl "><code>t2s/parser.py</code><small>arbre</small></div><div class="fl "><code>t2s/nodes.py</code><small>nœuds</small></div></div><div><div class="colh">bords</div></div><div><div class="colh">tests et faux</div><div class="fl "><code>tests/test_lexer.py</code><small>jetons</small></div><div class="fl "><code>tests/test_parser.py</code><small>arbres, erreurs</small></div></div></div><div class="prose"><p><b>Le cœur a ses tests</b>, 107, tous unitaires. Les bords n'existent pas encore, donc aucun faux. Pour chaque ajout qui suit, cherchez le plus petit test qui le protégera, et décidez s'il demande un faux, <b>avant</b> d'écrire le code.</p><p><b>Comment jouer.</b> Pour chacun des 5 ajouts : lisez le besoin et l'exemple, discutez entre vous, choisissez une option (vous verrez pourquoi elle tient ou non), puis affichez la proposition : le type de test, le faux, le code du test, et la carte des fichiers de test. Les mauvaises options ne sont pas des pièges : ce sont les choix qu'on voit souvent.</p></div></div><div class="qstep" data-label="Ajout 1 / 5" hidden><h3 tabindex="-1">Ajout 1 · db.py, en lecture seule (brique D)</h3><div class="qblk"><span class="ql">Le besoin</span><p>Exécuter sur Chinook ce que le parser accepte, et rien d'autre. Le critère de la séance 7 : les 5 clients français, et un <code>DELETE</code> envoyé directement à la connexion qui échoue.</p></div><div class="qblk"><span class="ql">Un exemple</span><pre class="code">rows: [(&#x27;Camille&#x27;, &#x27;Bernard&#x27;), (&#x27;Marc&#x27;, &#x27;Dubois&#x27;)]
+DELETE on the connection -&gt; OperationalError: attempt to write a readonly database</pre></div><div class="qblk ask"><span class="ql">À vous</span><p class="qq">Comment tester, dans la CI, que <code>db.py</code> refuse d'écrire ?</p><div class="qopts"><button type="button" class="qopt no" aria-pressed="false"><span class="qlt">A</span><span class="tx">Lancer un <code>DELETE</code> sur le vrai Chinook, et vérifier que la table est intacte.</span><span class="fb" aria-live="polite"><b class="v">Pas idéal.</b> La CI n'a pas forcément le fichier, et si la garde est cassée, vous avez détruit vos données de test.</span></button><button type="button" class="qopt yes" aria-pressed="false"><span class="qlt">B</span><span class="tx">Créer une petite base dans <code>tmp_path</code>, l'ouvrir par <code>db.py</code>, et vérifier qu'un <code>DELETE</code> lève <code>sqlite3.OperationalError</code>.</span><span class="fb" aria-live="polite"><b class="v">Bon choix.</b> Oui : rapide, isolé, et c'est la vraie barrière (SQLite) qui est testée, pas le parser.</span></button><button type="button" class="qopt no" aria-pressed="false"><span class="qlt">C</span><span class="tx">Vérifier que le parser refuse <code>DELETE</code>.</span><span class="fb" aria-live="polite"><b class="v">Pas idéal.</b> C'est la première barrière, déjà testée par <code>test_aucune_ecriture_n_est_acceptee</code>. Ici on veut prouver la seconde, indépendante.</span></button></div></div><div class="qact"><button type="button" class="qbtn pri qreveal" disabled>Voir la proposition</button><span class="qhint">Choisissez d'abord une option.</span></div><div class="qprop" hidden><span class="ql" style="font:500 10.5px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ac)">Proposition · le test et ses fichiers</span><div style="margin-top:10px"><div class="kfk"><span><b>type</b>intégration légère</span><span><b>faux</b>une petite base SQLite dans <code>tmp_path</code> (fixture)</span></div><pre class="code">def test_database_refuses_writes(tiny_db):
+    with db.open_read_only(tiny_db) as conn:
+        with pytest.raises(sqlite3.OperationalError):
+            conn.execute(&quot;DELETE FROM Customer&quot;)
+
+@pytest.mark.chinook  # local only: needs the real file
+def test_five_french_customers():
+    assert len(db.run(CHINOOK, FRANCE_SQL)) == 5</pre><p><b>Un fichier de code, deux fichiers de test</b> : la fixture de la petite base dans <code>conftest.py</code> (elle servira aussi au vérificateur), et <code>test_db.py</code>. Le test sur le vrai Chinook est <b>marqué</b> : il tourne chez vous, pas dans la CI.</p><div class="map3"><div><div class="colh">cœur (t2s/)</div><div class="fl "><code>t2s/lexer.py</code><small>jetons</small></div><div class="fl "><code>t2s/parser.py</code><small>arbre</small></div><div class="fl "><code>t2s/nodes.py</code><small>nœuds</small></div></div><div><div class="colh">bords</div><div class="fl new"><code>t2s/db.py</code><small>lecture seule, schéma</small></div></div><div><div class="colh">tests et faux</div><div class="fl "><code>tests/test_lexer.py</code><small>jetons</small></div><div class="fl "><code>tests/test_parser.py</code><small>arbres, erreurs</small></div><div class="fl new"><code>tests/conftest.py</code><small>base dans tmp_path</small></div><div class="fl new"><code>tests/test_db.py</code><small>lecture seule</small></div></div></div><div class="legendst"><span style="--c:var(--green)">fichier de test ou faux nouveau (pointillés)</span><span style="--c:var(--sky)">code testé ou fichier de test complété</span><span style="--c:var(--coral)">ce qu'un test révèle</span></div></div></div></div><div class="qstep" data-label="Ajout 2 / 5" hidden><h3 tabindex="-1">Ajout 2 · ORDER BY, puis les jointures</h3><div class="qblk"><span class="ql">Le besoin</span><p><code>ORDER BY</code> était dans la grammaire visée en séance 7. Aujourd'hui : <code>ParseError: token 4: expected end of query, got 'ORDER'</code>.</p></div><div class="qblk"><span class="ql">Un exemple</span><pre class="code">SELECT a FROM t ORDER BY a
+ParseError: token 4: expected end of query, got &#x27;ORDER&#x27;</pre></div><div class="qblk ask"><span class="ql">À vous</span><p class="qq">Vous ajoutez <code>ORDER BY</code>. Quel est le premier fichier à toucher ?</p><div class="qopts"><button type="button" class="qopt yes" aria-pressed="false"><span class="qlt">A</span><span class="tx"><code>tests/test_parser.py</code> : la ligne <code>("SELECT a FROM t ORDER BY a", Select(..., order_by=...))</code>, qui échoue aujourd'hui.</span><span class="fb" aria-live="polite"><b class="v">Bon choix.</b> Oui : TDD. Le test rouge fixe le contrat, puis viennent la grammaire, les nœuds et le parser ; les 107 tests actuels vérifient que rien d'autre n'a bougé.</span></button><button type="button" class="qopt no" aria-pressed="false"><span class="qlt">B</span><span class="tx"><code>parser.py</code>, puis on verra pour les tests.</span><span class="fb" aria-live="polite"><b class="v">Pas idéal.</b> Sans test écrit d'abord, rien ne dit quand c'est fini, ni que le reste tient.</span></button><button type="button" class="qopt no" aria-pressed="false"><span class="qlt">C</span><span class="tx"><code>nodes.py</code> d'abord, le reste suivra.</span><span class="fb" aria-live="polite"><b class="v">Pas idéal.</b> Changer l'arbre sans test ne dit rien du texte accepté ; et <code>to_sql</code> devra suivre aussi.</span></button></div></div><div class="qact"><button type="button" class="qbtn pri qreveal" disabled>Voir la proposition</button><span class="qhint">Choisissez d'abord une option.</span></div><div class="qprop" hidden><span class="ql" style="font:500 10.5px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ac)">Proposition · le test et ses fichiers</span><div style="margin-top:10px"><div class="kfk"><span><b>type</b>unitaire, en TDD, plus la propriété aller-retour élargie</span><span><b>faux</b>aucun : fonctions pures</span></div><pre class="code">def test_order_by():
+    assert arbre(&quot;SELECT a FROM t ORDER BY a&quot;) == Select([&quot;a&quot;], &quot;t&quot;, order_by=&quot;a&quot;)
+
+# and in test_properties.py: the tree strategy now draws order_by too,
+# and to_sql writes it: the round trip checks the new rule on every tree.</pre><p><b>Trois fichiers du cœur, deux fichiers de test.</b> L'historique doit montrer le commit du test rouge <b>avant</b> celui du code. La propriété aller-retour vérifie la nouvelle règle sur des centaines d'arbres, à condition d'élargir la stratégie et <code>to_sql</code>.</p><div class="map3"><div><div class="colh">cœur (t2s/)</div><div class="fl active"><code>t2s/lexer.py</code><small>jetons</small></div><div class="fl active"><code>t2s/parser.py</code><small>arbre</small></div><div class="fl active"><code>t2s/nodes.py</code><small>nœuds</small></div></div><div><div class="colh">bords</div><div class="fl "><code>t2s/db.py</code><small>lecture seule, schéma</small></div></div><div><div class="colh">tests et faux</div><div class="fl "><code>tests/test_lexer.py</code><small>jetons</small></div><div class="fl active"><code>tests/test_parser.py</code><small>arbres, erreurs</small></div><div class="fl new"><code>tests/test_properties.py</code><small>hypothesis</small></div><div class="fl "><code>tests/conftest.py</code><small>base dans tmp_path</small></div><div class="fl "><code>tests/test_db.py</code><small>lecture seule</small></div></div></div><div class="legendst"><span style="--c:var(--green)">fichier de test ou faux nouveau (pointillés)</span><span style="--c:var(--sky)">code testé ou fichier de test complété</span><span style="--c:var(--coral)">ce qu'un test révèle</span></div></div></div></div><div class="qstep" data-label="Ajout 3 / 5" hidden><h3 tabindex="-1">Ajout 3 · Le modèle (LLMClient et Ollama)</h3><div class="qblk"><span class="ql">Le besoin</span><p>Une question en anglais, un SQL proposé par Qwen2.5 servi par Ollama, puis le parser comme garde.</p></div><div class="qblk"><span class="ql">Un exemple</span><pre class="code">Which customers live in France? Give first and last names.
+
+SELECT DISTINCT T1.FirstName, T1.LastName FROM Customer AS T1
+JOIN Employee AS T2 ON T1.CustomerId = T2.EmployeeId
+WHERE T2.Country = &#x27;France&#x27;
+
+ErreurLexicale: position 18 : caractère non supporté : &#x27;.&#x27;</pre></div><div class="qblk ask"><span class="ql">À vous</span><p class="qq">La CI n'a pas Ollama. Comment tester <code>pipeline.py</code> ?</p><div class="qopts"><button type="button" class="qopt no" aria-pressed="false"><span class="qlt">A</span><span class="tx">Sauter ces tests dans la CI.</span><span class="fb" aria-live="polite"><b class="v">Pas idéal.</b> La partie la plus fragile ne serait jamais testée.</span></button><button type="button" class="qopt no" aria-pressed="false"><span class="qlt">B</span><span class="tx"><code>monkeypatch</code> sur <code>requests.post</code> dans chaque test.</span><span class="fb" aria-live="polite"><b class="v">Pas idéal.</b> Ça marche, mais chaque test connaît le détail HTTP. Un faux au niveau de l'interface est plus simple, et survit à un changement de client.</span></button><button type="button" class="qopt yes" aria-pressed="false"><span class="qlt">C</span><span class="tx">Passer à <code>pipeline</code> un objet <code>llm</code> ; dans les tests, un <code>FakeLLM</code> qui rend une réponse écrite d'avance.</span><span class="fb" aria-live="polite"><b class="v">Bon choix.</b> Oui : c'est la raison d'être de l'interface, avec deux implémentations réelles (Ollama, le faux).</span></button></div></div><div class="qact"><button type="button" class="qbtn pri qreveal" disabled>Voir la proposition</button><span class="qhint">Choisissez d'abord une option.</span></div><div class="qprop" hidden><span class="ql" style="font:500 10.5px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ac)">Proposition · le test et ses fichiers</span><div style="margin-top:10px"><div class="kfk"><span><b>type</b>unitaire, avec un faux ; Ollama en intégration marquée, hors CI</span><span><b>faux</b><code>FakeLLM</code> : réponse écrite, questions enregistrées</span></div><pre class="code">def test_model_sql_is_refused_with_position(tiny_db):
+    llm = FakeLLM(&quot;SELECT DISTINCT T1.FirstName FROM Customer AS T1&quot;)
+    status, message = answer(&quot;Which customers live in France?&quot;, llm, tiny_db)
+    assert status == &quot;refused&quot; and &quot;position 18&quot; in message
+    assert llm.questions == [&quot;Which customers live in France?&quot;]</pre><p><b>Deux fichiers de code, deux de test.</b> <code>pipeline.py</code> reste dans le cœur parce qu'il reçoit le modèle en paramètre : il se teste en millisecondes. Seul <code>llm.py</code> parle à Ollama, et un seul test marqué le vérifie, en local.</p><div class="map3"><div><div class="colh">cœur (t2s/)</div><div class="fl "><code>t2s/lexer.py</code><small>jetons</small></div><div class="fl "><code>t2s/parser.py</code><small>arbre</small></div><div class="fl "><code>t2s/nodes.py</code><small>nœuds</small></div><div class="fl new"><code>t2s/pipeline.py</code><small>question → lignes</small></div></div><div><div class="colh">bords</div><div class="fl "><code>t2s/db.py</code><small>lecture seule, schéma</small></div><div class="fl new"><code>t2s/llm.py</code><small>LLMClient, Ollama</small></div></div><div><div class="colh">tests et faux</div><div class="fl "><code>tests/test_lexer.py</code><small>jetons</small></div><div class="fl "><code>tests/test_parser.py</code><small>arbres, erreurs</small></div><div class="fl "><code>tests/test_properties.py</code><small>hypothesis</small></div><div class="fl "><code>tests/conftest.py</code><small>base dans tmp_path</small></div><div class="fl "><code>tests/test_db.py</code><small>lecture seule</small></div><div class="fl new"><code>tests/fake_llm.py</code><small>réponses écrites</small></div><div class="fl new"><code>tests/test_pipeline.py</code><small>chaîne, réparation</small></div></div></div><div class="legendst"><span style="--c:var(--green)">fichier de test ou faux nouveau (pointillés)</span><span style="--c:var(--sky)">code testé ou fichier de test complété</span><span style="--c:var(--coral)">ce qu'un test révèle</span></div></div></div></div><div class="qstep" data-label="Ajout 4 / 5" hidden><h3 tabindex="-1">Ajout 4 · Le vérificateur de schéma</h3><div class="qblk"><span class="ql">Le besoin</span><p>Refuser <code>SELECT Name FROM Tracks</code> : la table s'appelle <code>Track</code>. Le parser ne peut pas le voir, il ne connaît pas la base.</p></div><div class="qblk"><span class="ql">Un exemple</span><p>Le vérificateur lit l'arbre, qui existe déjà : <code>Select(columns=['FirstName', 'LastName'], table='Customer', …)</code>, et la liste des tables et colonnes.</p></div><div class="qblk ask"><span class="ql">À vous</span><p class="qq">Où le vérificateur prend-il le schéma pendant les tests ?</p><div class="qopts"><button type="button" class="qopt no" aria-pressed="false"><span class="qlt">A</span><span class="tx">Il ouvre Chinook lui-même.</span><span class="fb" aria-live="polite"><b class="v">Pas idéal.</b> Le cœur devient un bord, et tous ses tests ont besoin d'un fichier.</span></button><button type="button" class="qopt yes" aria-pressed="false"><span class="qlt">B</span><span class="tx">Il reçoit le schéma en paramètre, un <code>dict</code> ; <code>db.py</code> le lit dans la vraie base.</span><span class="fb" aria-live="polite"><b class="v">Bon choix.</b> Oui : le vérificateur reste du Python pur, testable en millisecondes avec un schéma écrit dans le test.</span></button><button type="button" class="qopt no" aria-pressed="false"><span class="qlt">C</span><span class="tx">Le schéma est écrit en dur dans <code>checker.py</code>.</span><span class="fb" aria-live="polite"><b class="v">Pas idéal.</b> Il divergera de la base au premier changement, et les tests vérifieront une copie.</span></button></div></div><div class="qact"><button type="button" class="qbtn pri qreveal" disabled>Voir la proposition</button><span class="qhint">Choisissez d'abord une option.</span></div><div class="qprop" hidden><span class="ql" style="font:500 10.5px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ac)">Proposition · le test et ses fichiers</span><div style="margin-top:10px"><div class="kfk"><span><b>type</b>unitaire (le vérificateur) et intégration (la lecture du schéma)</span><span><b>faux</b>un schéma en <code>dict</code> ; la petite base de <code>conftest.py</code></span></div><pre class="code">SCHEMA = {&quot;Customer&quot;: [&quot;FirstName&quot;, &quot;LastName&quot;, &quot;Country&quot;], &quot;Track&quot;: [&quot;Name&quot;]}
+
+def test_unknown_table_is_reported():
+    problems = check(arbre(&quot;SELECT Name FROM Tracks&quot;), SCHEMA)
+    assert problems == [&quot;unknown table &#x27;Tracks&#x27;&quot;]
+
+def test_schema_is_read_from_the_database(tiny_db):
+    assert db.schema(tiny_db)[&quot;Customer&quot;] == [&quot;FirstName&quot;, &quot;LastName&quot;, &quot;Country&quot;]</pre><p><b>Un fichier de code, un de test, et deux complétés.</b> Le vérificateur ne touche à aucun fichier ; <code>db.py</code> gagne <code>schema()</code>, testé sur la petite base de la fixture.</p><div class="map3"><div><div class="colh">cœur (t2s/)</div><div class="fl "><code>t2s/lexer.py</code><small>jetons</small></div><div class="fl "><code>t2s/parser.py</code><small>arbre</small></div><div class="fl "><code>t2s/nodes.py</code><small>nœuds</small></div><div class="fl new"><code>t2s/checker.py</code><small>tables, colonnes</small></div><div class="fl "><code>t2s/pipeline.py</code><small>question → lignes</small></div></div><div><div class="colh">bords</div><div class="fl active"><code>t2s/db.py</code><small>lecture seule, schéma</small></div><div class="fl "><code>t2s/llm.py</code><small>LLMClient, Ollama</small></div></div><div><div class="colh">tests et faux</div><div class="fl "><code>tests/test_lexer.py</code><small>jetons</small></div><div class="fl "><code>tests/test_parser.py</code><small>arbres, erreurs</small></div><div class="fl "><code>tests/test_properties.py</code><small>hypothesis</small></div><div class="fl "><code>tests/conftest.py</code><small>base dans tmp_path</small></div><div class="fl active"><code>tests/test_db.py</code><small>lecture seule</small></div><div class="fl "><code>tests/fake_llm.py</code><small>réponses écrites</small></div><div class="fl "><code>tests/test_pipeline.py</code><small>chaîne, réparation</small></div><div class="fl new"><code>tests/test_checker.py</code><small>schéma en dict</small></div></div></div><div class="legendst"><span style="--c:var(--green)">fichier de test ou faux nouveau (pointillés)</span><span style="--c:var(--sky)">code testé ou fichier de test complété</span><span style="--c:var(--coral)">ce qu'un test révèle</span></div></div></div></div><div class="qstep" data-label="Ajout 5 / 5" hidden><h3 tabindex="-1">Ajout 5 · La boucle de réparation (2 essais au plus)</h3><div class="qblk"><span class="ql">Le besoin</span><p>Si le parser ou le vérificateur refuse, renvoyer au modèle le message d'erreur, au plus deux fois. Vos messages ont déjà la position : le modèle saura où il s'est trompé.</p></div><div class="qblk"><span class="ql">Un exemple</span><pre class="code">ErreurLexicale: position 30 : caractère non supporté : &#x27;;&#x27;</pre></div><div class="qblk ask"><span class="ql">À vous</span><p class="qq">Comment vérifier que la boucle s'arrête ?</p><div class="qopts"><button type="button" class="qopt yes" aria-pressed="false"><span class="qlt">A</span><span class="tx">Un faux modèle qui se trompe toujours, et on compte ses appels : 3 au plus.</span><span class="fb" aria-live="polite"><b class="v">Bon choix.</b> Oui : la borne se teste sans modèle, et un compteur est un oracle exact.</span></button><button type="button" class="qopt no" aria-pressed="false"><span class="qlt">B</span><span class="tx">Lancer Ollama avec une question impossible, et attendre.</span><span class="fb" aria-live="polite"><b class="v">Pas idéal.</b> Lent, non déterministe, et un test qui « attend » ne prouve pas la borne.</span></button><button type="button" class="qopt no" aria-pressed="false"><span class="qlt">C</span><span class="tx">Relire le code : il y a un <code>for i in range(3)</code>.</span><span class="fb" aria-live="polite"><b class="v">Pas idéal.</b> Relire n'est pas tester : la prochaine modification peut casser la borne sans que personne ne le voie.</span></button></div></div><div class="qact"><button type="button" class="qbtn pri qreveal" disabled>Voir la proposition</button><span class="qhint">Choisissez d'abord une option.</span></div><div class="qprop" hidden><span class="ql" style="font:500 10.5px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ac)">Proposition · le test et ses fichiers</span><div style="margin-top:10px"><div class="kfk"><span><b>type</b>unitaire, avec un faux</span><span><b>faux</b><code>FakeLLM</code> qui rend trois mauvaises requêtes d'affilée</span></div><pre class="code">def test_repair_loop_gives_up_after_two_retries(tiny_db):
+    llm = FakeLLM(&quot;SELECT FirstName FROM Customer;&quot;)   # always the same mistake
+    status, _ = answer(&quot;names?&quot;, llm, tiny_db, retries=2)
+    assert status == &quot;refused&quot;
+    assert len(llm.questions) == 3                       # 1 + 2 retries, never more</pre><p><b>Aucun fichier nouveau.</b> Le faux existe déjà (ajout 3) : il suffit qu'il note chaque question reçue. Un deuxième test utile : le message renvoyé au modèle contient bien la position.</p><div class="map3"><div><div class="colh">cœur (t2s/)</div><div class="fl "><code>t2s/lexer.py</code><small>jetons</small></div><div class="fl "><code>t2s/parser.py</code><small>arbre</small></div><div class="fl "><code>t2s/nodes.py</code><small>nœuds</small></div><div class="fl "><code>t2s/checker.py</code><small>tables, colonnes</small></div><div class="fl active"><code>t2s/pipeline.py</code><small>question → lignes</small></div></div><div><div class="colh">bords</div><div class="fl "><code>t2s/db.py</code><small>lecture seule, schéma</small></div><div class="fl "><code>t2s/llm.py</code><small>LLMClient, Ollama</small></div></div><div><div class="colh">tests et faux</div><div class="fl "><code>tests/test_lexer.py</code><small>jetons</small></div><div class="fl "><code>tests/test_parser.py</code><small>arbres, erreurs</small></div><div class="fl "><code>tests/test_properties.py</code><small>hypothesis</small></div><div class="fl "><code>tests/conftest.py</code><small>base dans tmp_path</small></div><div class="fl "><code>tests/test_db.py</code><small>lecture seule</small></div><div class="fl active"><code>tests/fake_llm.py</code><small>réponses écrites</small></div><div class="fl active"><code>tests/test_pipeline.py</code><small>chaîne, réparation</small></div><div class="fl "><code>tests/test_checker.py</code><small>schéma en dict</small></div></div></div><div class="legendst"><span style="--c:var(--green)">fichier de test ou faux nouveau (pointillés)</span><span style="--c:var(--sky)">code testé ou fichier de test complété</span><span style="--c:var(--coral)">ce qu'un test révèle</span></div></div></div></div><div class="qstep" data-label="Bilan" hidden><h3 tabindex="-1">Ce qu'on retient</h3><div class="map3"><div><div class="colh">cœur (t2s/)</div><div class="fl ok"><code>t2s/lexer.py</code><small>jetons</small></div><div class="fl ok"><code>t2s/parser.py</code><small>arbre</small></div><div class="fl ok"><code>t2s/nodes.py</code><small>nœuds</small></div><div class="fl ok"><code>t2s/checker.py</code><small>tables, colonnes</small></div><div class="fl ok"><code>t2s/pipeline.py</code><small>question → lignes</small></div></div><div><div class="colh">bords</div><div class="fl active"><code>t2s/db.py</code><small>lecture seule, schéma</small></div><div class="fl active"><code>t2s/llm.py</code><small>LLMClient, Ollama</small></div></div><div><div class="colh">tests et faux</div><div class="fl "><code>tests/test_lexer.py</code><small>jetons</small></div><div class="fl "><code>tests/test_parser.py</code><small>arbres, erreurs</small></div><div class="fl "><code>tests/test_properties.py</code><small>hypothesis</small></div><div class="fl "><code>tests/conftest.py</code><small>base dans tmp_path</small></div><div class="fl "><code>tests/test_db.py</code><small>lecture seule</small></div><div class="fl "><code>tests/fake_llm.py</code><small>réponses écrites</small></div><div class="fl "><code>tests/test_pipeline.py</code><small>chaîne, réparation</small></div><div class="fl "><code>tests/test_checker.py</code><small>schéma en dict</small></div></div></div><div class="legendst"><span style="--c:var(--green)">cœur : se teste sans réseau ni fichier</span><span style="--c:var(--sky)">frontière : se teste avec un faux</span></div><div class="prose"><p><b>Tout ce qui décide reste dans le cœur</b>, et reçoit ce dont il a besoin (le schéma, le modèle) en paramètre. Deux faux suffisent pour tout le projet.</p><p>Les tests proposés, ajout par ajout :</p></div><div class="tblwrap"><table class="qbil"><thead><tr><th>n°</th><th>ajout</th><th>type de test</th><th>faux</th></tr></thead><tbody><tr><td>1</td><td>db.py, en lecture seule (brique D)</td><td>intégration légère</td><td>une petite base SQLite dans <code>tmp_path</code> (fixture)</td></tr><tr><td>2</td><td>ORDER BY, puis les jointures</td><td>unitaire, en TDD, plus la propriété aller-retour élargie</td><td>aucun : fonctions pures</td></tr><tr><td>3</td><td>Le modèle (LLMClient et Ollama)</td><td>unitaire, avec un faux ; Ollama en intégration marquée, hors CI</td><td><code>FakeLLM</code> : réponse écrite, questions enregistrées</td></tr><tr><td>4</td><td>Le vérificateur de schéma</td><td>unitaire (le vérificateur) et intégration (la lecture du schéma)</td><td>un schéma en <code>dict</code> ; la petite base de <code>conftest.py</code></td></tr><tr><td>5</td><td>La boucle de réparation (2 essais au plus)</td><td>unitaire, avec un faux</td><td><code>FakeLLM</code> qui rend trois mauvaises requêtes d'affilée</td></tr></tbody></table></div><div class="prose"><p>Le cœur (lexer, parser, vérificateur, chaîne, réparation) se teste sans réseau ni fichier. Les bords ne demandent que deux faux : une petite base dans <code>tmp_path</code>, et un <code>FakeLLM</code>. Les deux seuls tests qui ont besoin du vrai monde (Chinook, Ollama) sont marqués et restent hors de la CI.</p></div></div><div class="qnav"><button type="button" class="qbtn qprev">← Précédent</button><button type="button" class="qbtn pri qnext">Commencer →</button></div></div>
+</section>
+<section id="general" style="--ac:var(--violet)">
+<div class="sh"><div class="n">06</div><div><p class="k">Étape 4 · généraliser</p><h2>Vos tests ont des noms</h2></div></div>
+<dl class="ctx"><dt>Où on en est</dt><dd>Vous avez trouvé des tests pour votre code et pour vos ajouts.</dd><dt>Objectif</dt><dd>Mettre dessus les noms du cours : ce sont les mots que vous utiliserez en soutenance, et les réflexes qui serviront sur tout projet.</dd></dl>
+<div class="prose"><p>Les tests de cette page ne sont pas des recettes propres à votre projet. Ils suivent quelques motifs qu'on retrouve partout ; vous venez d'en croiser plusieurs.</p></div>
+<div class="grid2 mot"><div class="card" style="--c:var(--violet)"><h3>La table de cas</h3><p>Vos <code>CAS_VALIDES</code> et vos tables d'erreurs avec <code>@pytest.mark.parametrize</code> : une ligne par classe d'entrées, chaque opérateur, chaîne vide, apostrophe doublée. Vous le faites déjà très bien.</p></div><div class="card" style="--c:var(--violet)"><h3>L'aller-retour</h3><p><code>parse(tokenize(to_sql(arbre))) == arbre</code> : pas besoin de connaître la bonne réponse, relire ce qu'on a écrit doit rendre l'original. Confié à hypothesis, il trouve -1 et 1e+16.</p></div><div class="card" style="--c:var(--violet)"><h3>L'invariant</h3><p>Quoi qu'on lui donne, <code>parse(tokenize(texte))</code> rend un <code>Select</code> ou l'une des deux erreurs documentées. Et changer les espaces ne change pas l'arbre.</p></div><div class="card" style="--c:var(--violet)"><h3>L'oracle</h3><p><code>texte[pos:pos+len(value)] == value</code> : le texte source dit, à lui seul, si chaque position est juste. Pour la base : les 5 clients français de Chinook.</p></div><div class="card" style="--c:var(--violet)"><h3>La non-régression</h3><p>Le nombre de 4301 chiffres : un test qui échoue aujourd'hui, marqué <code>xfail</code> tant que le bug est là, puis gardé pour toujours une fois corrigé.</p></div><div class="card" style="--c:var(--violet)"><h3>Le faux à la frontière</h3><p>Une petite base dans <code>tmp_path</code> au lieu de Chinook, un <code>FakeLLM</code> au lieu d'Ollama. Le faux se met là où le code touche l'extérieur, jamais au milieu du cœur.</p></div><div class="card" style="--c:var(--violet)"><h3>Deux barrières, deux tests</h3><p>Le parser refuse <code>DELETE</code> (testé) ; SQLite en lecture seule le refuse aussi (à tester). Chaque barrière se teste seule, sans compter sur l'autre.</p></div><div class="card" style="--c:var(--violet)"><h3>Le test d'abord</h3><p><code>ORDER BY</code> : la ligne de table qui échoue, commitée avant la grammaire. Le test rouge dit quand c'est fini.</p></div></div>
+</section>
+<section id="strategie" style="--ac:var(--green)">
+<div class="sh"><div class="n">07</div><div><p class="k">Le livrable de la séance</p><h2>Votre stratégie de test, écrite dans DESIGN.md</h2></div></div>
+<dl class="ctx"><dt>Où on en est</dt><dd>Vous savez quoi tester, où mettre les faux, et quels cas limites manquent.</dd><dt>Objectif</dt><dd>Le livrable de la séance : votre <b>stratégie de test</b>, écrite dans <code>DESIGN.md</code> avec le modèle ci-dessous, et commitée. Écrire des tests aujourd'hui est un bonus, pas l'objectif.</dd></dl>
+<div class="prose"><p>Une stratégie de test répond à trois questions : <b>quoi</b> tester (ce qui ne doit pas casser), <b>comment</b> (à quel niveau, avec quels cas, quel <button type="button" class="term" data-t="oracle">oracle</button>, quels <button type="button" class="term" data-t="fake">faux</button>) et <b>pourquoi</b> (ce que vous laissez de côté, et pourquoi c'est acceptable). Elle se décide avant d'écrire les tests, et elle guidera tous ceux que vous écrirez d'ici la soutenance.</p>
+<h3>Le modèle, rubrique par rubrique</h3><p>Pour chaque rubrique, la question à vous poser, et où trouver la matière dans cette page. Discutez-en à plusieurs, puis écrivez : une ligne précise vaut mieux qu'un paragraphe vague.</p></div>
+<div class="tblwrap"><table class="tbl sguide"><thead><tr><th>rubrique</th><th>la question à vous poser</th><th>la matière, dans cette page</th></tr></thead><tbody><tr><td>1 · Ce qui ne doit jamais casser</td><td>Si une seule chose devait marcher le jour de la soutenance, laquelle ? Et ensuite ?</td><td>le flux du MVP (03)</td></tr><tr><td>2 · Quoi, à quel niveau</td><td>Pour chaque morceau du code : se teste-t-il seul (unitaire), en assemblant (intégration), ou seulement de bout en bout ? Qui s'en charge ?</td><td>le flux du MVP (03), le cœur et les bords (04)</td></tr><tr><td>3 · Le choix des cas</td><td>Quels cas normaux, quels cas limites, quelles erreurs attendues ? Une liste courte, mais écrite.</td><td>le tableau des cas limites (04)</td></tr><tr><td>4 · Les oracles</td><td>Comment savez-vous quelle est la bonne réponse ? Un calcul à la main, un outil de référence, une propriété ?</td><td>la surprise d'hypothesis (04), les motifs (06)</td></tr><tr><td>5 · Les faux et les données</td><td>Quels bords (fichier, réseau, base, modèle, horloge, hasard) faut-il remplacer, et par quoi ? Où vivent les données de test ?</td><td>où vont les faux (04)</td></tr><tr><td>6 · Outils et conventions</td><td>Où sont les tests, comment s'appellent-ils, quelle couverture visez-vous et pourquoi ?</td><td>la couverture réelle (04)</td></tr><tr><td>7 · La façon de travailler</td><td>La CI bloque-t-elle une fusion rouge ? Un bug corrigé vient-il avec son test ? Quand écrivez-vous le test avant le code ?</td><td>les ajouts (05)</td></tr><tr><td>8 · Ce qu'on ne teste pas</td><td>Qu'est-ce qui reste hors des tests (l'interface, un vrai modèle, le réseau), et pourquoi est-ce acceptable ?</td><td>le cœur et les bords (04)</td></tr><tr><td>9 · Les premiers tests</td><td>Quels tests écrivez-vous d'ici le 14 décembre, dans quel fichier, et qui ?</td><td>les ajouts (05), d'ici le 14/12 (08)</td></tr></tbody></table></div>
+<div class="prose"><h3>Le modèle à copier dans DESIGN.md</h3><p>En anglais, comme le reste de <code>DESIGN.md</code>. Gardez les neuf rubriques, même courtes ; si une rubrique ne vous concerne pas, écrivez pourquoi.</p></div>
+<div class="tpl"><pre class="code" id="tplStrat">## Testing strategy
+
+### 1. What must never break
+&lt;!-- The 3 to 5 risks that matter most to a user. One line each. --&gt;
+-
+
+### 2. What we test, at which level
+| Part of the code | Level (unit / integration / end-to-end) | Real or fake dependency | Owner |
+|------------------|-----------------------------------------|-------------------------|-------|
+|                  |                                         |                         |       |
+
+### 3. How we choose the cases
+- Nominal cases:
+- Edge cases (empty, zero, negative, huge, unicode, duplicates, missing file...):
+- Error cases (what must raise, and which exception):
+
+### 4. How we know the expected answer (oracles)
+- Examples computed by hand:
+- Reference implementation or tool:
+- Properties checked with hypothesis (round-trip, invariant, idempotence, comparison to an oracle):
+
+### 5. Fakes and test data
+- Each boundary (file, network, database, model, clock, randomness) and how it is replaced in tests:
+- Where test data lives (tests/data/, fixtures in conftest.py), and how small it is:
+
+### 6. Tools and conventions
+- pytest, tests in tests/, one test file per module, test names that say the behaviour.
+- Coverage: `pytest --cov=&lt;package&gt; --cov-branch`. Target, and what we leave out on purpose:
+
+### 7. Workflow
+- CI runs the tests on every pull request; a red CI blocks the merge.
+- Every bug fixed comes with a regression test, written first.
+- New feature: test first when the expected behaviour is clear (TDD).
+
+### 8. What we do not test, and why
+-
+
+### 9. First tests to write (by 14 December)
+| Test | File | Who |
+|------|------|-----|
+|      |      |     |
+</pre><div class="copyrow"><button type="button" data-copy="tplStrat">Copier le modèle</button><span aria-live="polite"></span></div></div>
+<div class="prose"><h3>Un premier jet pour votre projet</h3><p>Ce que nous écririons, nous, après avoir lancé votre code. C'est un point de départ pour vérifier que vous n'oubliez rien, <b>pas une réponse à recopier</b> : répartissez-le dans les rubriques du modèle, corrigez ce qui ne vous convient pas, et ajoutez ce qui manque, en particulier les rubriques 1, 8 et 9.</p></div>
+<details class="more"><summary>Le premier jet pour votre projet</summary><pre class="code">## Testing strategy
+
+### What we test, and how
+- Core (lexer, parser, checker, pipeline, repair loop): unit tests, no I/O,
+  parametrized tables of cases (one line per class of input), exact error messages.
+- The error messages are a contract: the repair loop sends them to the model.
+- Database (db.py): integration tests on a tiny SQLite file created in tmp_path
+  (fixture in conftest.py); writes must fail with sqlite3.OperationalError.
+- Model: pipeline receives an llm object; tests use FakeLLM (canned reply).
+- Marked tests (real Chinook, real Ollama) run locally only, never in CI.
+
+### Properties (hypothesis)
+- parse(tokenize(to_sql(tree))) == tree for every tree the grammar can write
+- parse(tokenize(text)) returns a Select or raises ErreurLexicale / ParseError, nothing else
+- every token&#x27;s pos points at its text in the source
+
+### Rules
+- Every bug fixed comes with a regression test, written first (xfail(strict=True) until fixed).
+- A grammar change starts with a failing line in tests/test_parser.py (TDD).
+- CI runs `pytest --cov=t2s --cov-branch` on every PR; a red CI blocks the merge.
+
+### Decisions
+- (chosen / rejected / why)</pre></details>
+<div class="prose"><h3>Des décisions à trancher chez vous</h3><p>Elles vont dans votre stratégie. Écrivez votre choix d'abord, puis dépliez notre avis : une décision différente, bien justifiée, vaut autant.</p></div>
+<details class="more"><summary>Le type de value · <code>int | float | str</code> promet -1 et 1e+16 : resserrer le type, ou élargir la grammaire ?</summary><p>Pour le MVP, resserrer : valider dans <code>Comparison.__post_init__</code> (entier ou décimal positif, sans exposant), et l'écrire dans <code>DESIGN.md</code>. Élargir la grammaire (signe moins) viendra quand une requête de référence en aura besoin. Dans les deux cas, la propriété aller-retour sur tous les arbres doit passer.</p></details><details class="more"><summary>Le ; final et le * · les modèles les écrivent souvent : les tolérer ?</summary><p>Tolérer un <code>;</code> final est sans danger (une seule instruction de toute façon) et évitera des réparations inutiles. <code>*</code> est plus délicat : le vérificateur ne saura plus quelles colonnes sont lues. Décidez, et fixez la décision par une ligne de table.</p></details><details class="more"><summary>Les noms accentués · <code>prénom</code> est refusé : voulu ?</summary><p>Chinook n'a que des noms ASCII : le refus est raisonnable. Mais écrivez-le dans <code>DESIGN.md</code> et fixez-le par un test, sinon quelqu'un le « corrigera ».</p></details><details class="more"><summary>Une entrée publique · faut-il une fonction <code>parse_sql(texte)</code> ?</summary><p>Oui : aujourd'hui chaque appelant écrit <code>parse(tokenize(...))</code>, et <code>parse([])</code> donne une <code>IndexError</code>. <code>parse_sql</code> sera l'entrée de <code>cli.py</code>, de <code>pipeline.py</code> et des tests ; le contrat « la liste finit par EOF » reste interne.</p></details>
+<div class="prose"><h3>Si le temps le permet : un premier fichier de tests</h3><p>Pas obligatoire aujourd'hui. Si votre stratégie est écrite, voici le premier fichier qu'elle appelle, déjà exécuté sur une copie de votre code.</p></div>
+<details class="more"><summary>Le fichier <code>tests/test_properties.py</code>, et comment le commiter</summary><div class="prose"><p>Le premier fichier qui manque est celui des <button type="button" class="term" data-t="property">propriétés</button> : il transforme votre aller-retour en règle, et il fixe le bug du grand nombre. Le voici, prêt à copier. Nous l'avons lancé sur une copie de <code>origin/main</code> (Python 3.12.9) : 3 propriétés passent, et le test du grand nombre est marqué <code>xfail(strict=True)</code>. Il échoue comme prévu ; le jour où vous corrigez le bug, il passe, pytest le signale, et vous retirez la marque. Il faut d'abord ajouter hypothesis : <code>uv add --dev hypothesis</code>.</p></div>
+<pre class="code"># tests/test_properties.py
+# tests/test_properties.py: property tests (hypothesis) on the lexer and the parser, plus the known bug of huge numbers.
+# The contract under test: parse(tokenize(text)) returns a Select, or raises ErreurLexicale / ParseError, nothing else.
+import pytest
+from hypothesis import given, settings, strategies as st
+
+from t2s.lexer import MOTS_CLES, ErreurLexicale, tokenize
+from t2s.nodes import Comparison, Select
+from t2s.parser import ParseError, parse
+
+
+def to_sql(tree):
+    &quot;&quot;&quot;Tree -&gt; SQL text (same as in test_parser.py).&quot;&quot;&quot;
+    def value(v):
+        return &quot;&#x27;&quot; + v.replace(&quot;&#x27;&quot;, &quot;&#x27;&#x27;&quot;) + &quot;&#x27;&quot; if isinstance(v, str) else str(v)
+
+    sql = f&quot;SELECT {&#x27;, &#x27;.join(tree.columns)} FROM {tree.table}&quot;
+    if tree.where is not None:
+        sql += f&quot; WHERE {tree.where.column} {tree.where.operator} {value(tree.where.value)}&quot;
+    if tree.limit is not None:
+        sql += f&quot; LIMIT {tree.limit}&quot;
+    return sql
+
+
+names = st.from_regex(r&quot;[A-Za-z_][A-Za-z0-9_]{0,8}&quot;, fullmatch=True).filter(lambda s: s.upper() not in MOTS_CLES)
+ops = st.sampled_from([&quot;=&quot;, &quot;&lt;&quot;, &quot;&gt;&quot;, &quot;&lt;=&quot;, &quot;&gt;=&quot;, &quot;&lt;&gt;&quot;])
+# Only what the grammar can write today: no negative number, no exponent (see DESIGN.md).
+values = st.integers(min_value=0) | st.text()
+trees = st.builds(Select, st.lists(names, min_size=1, max_size=4), names,
+                  st.none() | st.builds(Comparison, names, ops, values), st.none() | st.integers(min_value=0))
+
+
+@settings(max_examples=500)
+@given(trees)
+def test_round_trip(tree):
+    assert parse(tokenize(to_sql(tree))) == tree
+
+
+@settings(max_examples=500)
+@given(trees)
+def test_positions_point_at_the_source(tree):
+    sql = to_sql(tree)
+    for tok in tokenize(sql):
+        if tok.type == &quot;CHAINE&quot;:
+            assert sql[tok.pos] == &quot;&#x27;&quot;
+        elif tok.type == &quot;EOF&quot;:
+            assert tok.pos == len(sql)
+        else:
+            assert sql[tok.pos:tok.pos + len(tok.value)] == tok.value
+
+
+@settings(max_examples=1000)
+@given(st.text(alphabet=&quot;SELCTFROMWHIabxyz019_.,&#x27;&lt;&gt;=! \n*;-é&quot;, max_size=40))
+def test_only_documented_errors(text):
+    try:
+        result = parse(tokenize(text))
+    except (ErreurLexicale, ParseError):
+        return
+    assert isinstance(result, Select)
+
+
+@pytest.mark.xfail(raises=ValueError, strict=True, reason=&quot;bug: int() of a 4301-digit number leaks a ValueError&quot;)
+@pytest.mark.parametrize(&quot;text&quot;, [&quot;SELECT a FROM t WHERE x = &quot; + &quot;1&quot; * 4301, &quot;SELECT a FROM t LIMIT &quot; + &quot;9&quot; * 5000])
+def test_huge_number_is_a_documented_error(text):
+    # Regression test: remove the xfail marker once the lexer (or the parser) refuses huge numbers.
+    with pytest.raises((ErreurLexicale, ParseError)):
+        parse(tokenize(text))</pre>
+<div class="prose"><p class="mini">Exécuté sur une copie de <code>origin/main</code> (Python 3.12.9, hypothesis 6.170.29) :</p></div><pre class="code">$ python -m pytest -q -p no:cacheprovider tests/test_properties.py --hypothesis-seed=1
+...xx                                                                    [100%]
+3 passed, 2 xfailed in 1.88s
+
+$ python -m pytest -q -p no:cacheprovider          # all tests
+110 passed, 2 xfailed in 1.50s</pre>
+<ul class="todo2"><li>Une branche, <code>uv add --dev hypothesis pytest-cov</code>, et <code>tests/test_properties.py</code> ci-dessus : <code>3 passed, 2 xfailed</code>.</li><li>La section <code>Testing strategy</code> dans <code>DESIGN.md</code>, avec la grammaire EBNF copiée depuis les docstrings : le fichier n'est plus vide.</li><li>Un commit <code>git commit -m "test: hypothesis properties and the huge-number regression test"</code>.</li><li>Une PR, relue par un autre membre de l'équipe : c'est la première du dépôt.</li></ul></details>
+<div class="prose"><h3>Avant 15h30</h3></div>
+<ul class="todo2"><li>Les neuf rubriques du modèle remplies dans <code>DESIGN.md</code>, avec vos propres mots et vos décisions.</li>
+<li>Chacun sait dire quels tests protégeront sa brique, à quel niveau, et avec quel faux.</li>
+<li>Un commit <code>git commit -m "docs: testing strategy"</code> sur une branche, puis une PR relue par un autre membre de l'équipe.</li>
+<li>Si le temps le permet : le premier fichier de tests ci-dessus, vert avec <code>python -m pytest -q</code>.</li></ul>
+</section>
+<section id="marche" style="--ac:var(--amber)">
+<div class="sh"><div class="n">08</div><div><p class="k">Une proposition pour la semaine</p><h2>D'ici le 14 décembre</h2></div></div>
+<dl class="ctx"><dt>Où on en est</dt><dd>Vous avez une stratégie de test écrite, et peut-être un premier fichier de tests.</dd><dt>Objectif</dt><dd>Une proposition pour la semaine, à ajuster avec moi dans <code>DESIGN.md</code>. Le 14 décembre, séance sur les design patterns ; ensuite, pas de séance avant le 4 janvier, et la soutenance le 18 janvier.</dd></dl>
+<div class="prose"><p>Un socle commun d'abord (la brique A, une personne, environ une heure), puis B, C et D en parallèle, sur trois branches. Objectif : le MVP de bout en bout (une requête SQL écrite à la main, refusée avec sa position ou exécutée en lecture seule), et chaque frontière sous test. Comptez environ <b>3 heures par personne</b> sur la semaine.</p></div>
+<div class="grid2 brk"><div class="card" style="--c:var(--sky)"><h3><b>A</b>Socle : CI et DESIGN.md</h3><p><code>.github/workflows/tests.yml</code> lance <code>pytest -q --cov=t2s --cov-branch</code> ; protection de <code>main</code> ; la grammaire EBNF et le format des erreurs copiés dans <code>DESIGN.md</code>.</p><p class="done">une PR avec un test volontairement cassé affiche une croix rouge et ne peut pas être fusionnée ; <code>DESIGN.md</code> contient la grammaire et 3 requêtes refusées avec leur message exact.</p></div><div class="card" style="--c:var(--violet)"><h3><b>B</b>Fixer les contrats du cœur</h3><p><code>parse_sql(texte)</code> ; la correction du très grand nombre ; <code>tests/test_properties.py</code> ; la décision sur les négatifs et les flottants (type ou grammaire).</p><p class="done"><code>pytest -q</code> est vert, <code>test_huge_number_is_a_documented_error</code> passe sans <code>xfail</code>, et la couverture de branches de <code>parser.py</code> est à 100 %.</p></div><div class="card" style="--c:var(--pink)"><h3><b>C</b>db.py en lecture seule, avec un faux</h3><p><code>open_read_only(path)</code> (<code>mode=ro</code> et <code>query_only</code>), <code>run(path, sql)</code> qui n'exécute que ce que <code>parse_sql</code> accepte ; la fixture de la petite base dans <code>conftest.py</code>.</p><p class="done">3 tests verts dans la CI sans Chinook (lignes rendues, <code>DELETE</code> refusé par SQLite, requête hors grammaire refusée avant d'ouvrir la base), et 1 test marqué qui trouve les 5 clients français sur le vrai Chinook, en local.</p></div><div class="card" style="--c:var(--teal)"><h3><b>D</b>ORDER BY en TDD, et la commande</h3><p>Le test <code>ORDER BY</code> d'abord (rouge, commit), puis la grammaire, les nœuds, le parser et <code>to_sql</code> ; <code>python -m t2s.cli "SELECT …"</code> affiche l'arbre ou l'erreur.</p><p class="done">l'historique montre le commit du test rouge avant celui du code ; <code>capsys</code> vérifie l'affichage de l'arbre et du message d'erreur ; les 107 tests actuels sont toujours verts.</p></div></div>
+<div class="prose"><h3>Ensuite, ce que vous pouvez essayer d'implémenter</h3><p>Une fois les briques vertes, la fonctionnalité suivante, en écrivant son test d'abord (<button type="button" class="term" data-t="tdd">TDD</button>) :</p></div>
+<div class="skip"><span><code>LLMClient</code>, <code>FakeLLM</code> et <code>pipeline.py</code> (le faux de cette page est un point de départ)</span><span>le vérificateur de schéma, avec un schéma en <code>dict</code></span><span>les jointures, une ligne de table à la fois</span></div>
+<div class="prose"><h3>Pour aller plus loin</h3></div>
+<div class="skip"><span>les 12 requêtes de référence de la séance 7 en tests paramétrés, <code>xfail</code> pour celles hors grammaire, qui passeront une à une</span><span>la boucle de réparation, bornée et testée par un compteur</span><span>une propriété : toute colonne et toute table de l'arbre apparaissent dans l'explication en français</span><span>corriger <code>to_sql</code> pour les flottants (<code>1e+16</code>)</span></div>
+<div class="prose"><h3>Le 14 décembre, en début de séance</h3><p>Environ cinq minutes par équipe : ce qu'on regardera ensemble :</p><ul><li>la CI rouge puis verte sur une vraie PR ;</li><li>le test de non-régression du grand nombre, sans <code>xfail</code> ;</li><li>la propriété aller-retour, et votre décision sur le type de <code>value</code> ;</li><li>combien des 12 requêtes de référence passent.</li></ul>
+<p>Puis la séance porte sur les design patterns : un code déjà couvert par des tests se restructure sans crainte.</p></div>
+</section>
+<footer><span>TDLOG · séance 8 · projet 10</span><div class="pj"><span>tests</span></div></footer>
+</div>
+<script>(function(){var r=document.documentElement,b=document.querySelectorAll(".mode button[data-m]");function set(m){r.setAttribute("data-mode",m);b.forEach(function(x){x.setAttribute("aria-pressed",x.dataset.m===m)});try{localStorage.setItem("doc-mode",m)}catch(e){}}b.forEach(function(x){x.onclick=function(){set(x.dataset.m)}});set(r.getAttribute("data-mode"))})();
+(function(){function T(s){return String(s).replace(/ ([;:?!»%])/g,"\u00a0$1").replace(/« /g,"«\u00a0");}
+function w(n){if(n.nodeType===3){n.nodeValue=T(n.nodeValue);return;}if(n.nodeType!==1||/^(PRE|CODE|SCRIPT|STYLE|SVG)$/i.test(n.tagName))return;for(var c=n.firstChild;c;c=c.nextSibling)w(c);}
+if(document.documentElement.lang==="fr")w(document.querySelector(".page"));})();</script>
+<script>
+/* ===== Bascule de langue FR / EN =====
+   Texte source dans la langue de <html lang>. Traduction d'un bloc : attribut data-en="…html…" (data-fr si la source est en anglais).
+   Attributs : data-en-aria-label, data-en-title, data-en-alt, data-en-placeholder. Deck : data-en-title / data-en-act sur .screen,
+   DECK_CONFIG.i18n={en:{"Partie 1":"Part 1"}} pour les noms de parties. Langue affichée par défaut : <html data-lang-default="en">.
+   ?lang=fr|en force la langue, le choix est mémorisé. Sans traduction dans le contenu, la bascule est masquée. */
+(function(){
+  var r=document.documentElement,SRC=(r.getAttribute("lang")||"fr").slice(0,2),ALT=SRC==="en"?"fr":"en",cur=SRC,
+      K="cc-lang:"+location.pathname,UISEL=".bot,.mode,.notespane",AT=["aria-label","title","alt","placeholder"];
+  function arr(x){return Array.prototype.slice.call(x);}
+  var all=arr(document.querySelectorAll("*")),ui=[],els=[],atts=[];
+  all.forEach(function(e){
+    var isUi=!!e.closest(UISEL);
+    if(isUi){if(e.hasAttribute("data-en")||e.hasAttribute("data-en-aria-label"))ui.push(e);return;}
+    if(e.hasAttribute("data-"+ALT))els.push(e);
+    if(!e.classList.contains("screen"))AT.forEach(function(a){if(e.hasAttribute("data-"+ALT+"-"+a))atts.push([e,a]);});
+  });
+  function swapHtml(e,on,v){if(e.__src==null)e.__src=e.innerHTML;var h=on?v:e.__src;if(e.innerHTML!==h)e.innerHTML=h;}
+  function swapAttr(e,a,on,v){if(!e.__a)e.__a={};if(!(a in e.__a))e.__a[a]=e.getAttribute(a);var x=on?v:e.__a[a];if(x==null)e.removeAttribute(a);else e.setAttribute(a,x);}
+  function paintUi(l){ui.forEach(function(e){
+    if(e.hasAttribute("data-en"))swapHtml(e,l==="en",e.getAttribute("data-en"));
+    if(e.hasAttribute("data-en-aria-label"))swapAttr(e,"aria-label",l==="en",e.getAttribute("data-en-aria-label"));});}
+  var ctl=arr(document.querySelectorAll(".i18n"));
+  if(!els.length&&!atts.length){ctl.forEach(function(e){e.style.display="none";});paintUi(SRC);return;}
+  function set(l,save){
+    if(l!==SRC&&l!==ALT)l=SRC;
+    var on=l===ALT;
+    els.forEach(function(e){swapHtml(e,on,e.getAttribute("data-"+ALT));});
+    atts.forEach(function(x){swapAttr(x[0],x[1],on,x[0].getAttribute("data-"+ALT+"-"+x[1]));});
+    r.setAttribute("lang",l);cur=l;paintUi(l);
+    arr(document.querySelectorAll("[data-l]")).forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-l")===l));});
+    if(save)try{localStorage.setItem(K,l);}catch(e){}
+    if(window.__deck&&window.__deck.relang)window.__deck.relang();
+    try{window.dispatchEvent(new CustomEvent("cc:lang",{detail:l}));}catch(e){}
+  }
+  arr(document.querySelectorAll("button[data-l]")).forEach(function(b){b.addEventListener("click",function(){set(b.getAttribute("data-l"),true);});});
+  var tg=document.getElementById("bLang");if(tg)tg.addEventListener("click",function(){set(cur===SRC?ALT:SRC,true);});
+  window.addEventListener("storage",function(e){if(e.key===K&&e.newValue&&e.newValue!==cur)set(e.newValue,false);});
+  var q=/[?&]lang=(fr|en)\b/.exec(location.search),v=q&&q[1];
+  if(!v)try{v=localStorage.getItem(K);}catch(e){}
+  set(v||r.getAttribute("data-lang-default")||SRC,false);
+  window.__lang={set:function(l){set(l,true);},get:function(){return cur;}};
+})();
+</script>
+
+<style id="nav">
+/* Navigation : barre de sections collante, bouton sommaire à gauche de 01, pilule de thème à droite du dernier onglet, sommaire détaillé qui pousse la page */
+html,body{overflow-x:clip}
+.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;box-shadow:0 10px 24px -20px rgba(0,0,0,.6)}
+.toc a.on{background:var(--bg2);color:var(--ink)}
+html body div.mode{top:calc(env(safe-area-inset-top,0px) + (var(--toch,80px) - 36px) / 2);bottom:auto;right:calc(env(safe-area-inset-right,0px) + 14px);box-shadow:none}
+html body div.mode button{padding:7px 10px;font-size:15px}
+.page .toc{padding-left:max(var(--g),66px)!important;scroll-padding-left:max(var(--g),66px);padding-right:max(var(--g),calc(var(--modew,80px) + 24px))!important}
+@media (max-width:899px){.page .toc{margin-right:calc(var(--modew,80px) + 22px);padding-right:12px!important;border-right:1px solid var(--line)}}
+.sidebtn{position:fixed;left:calc(env(safe-area-inset-left,0px) + 14px);top:calc(env(safe-area-inset-top,0px) + (var(--toch,80px) - 38px) / 2);z-index:46;display:flex;align-items:center;gap:0;cursor:pointer;
+ font:400 12.5px/1 var(--sans);letter-spacing:.04em;color:var(--ink);padding:9px 12px;border:1px solid var(--line2);border-radius:99px;
+ background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:none}
+.sidebtn:hover{border-color:var(--gold);color:var(--gold)}
+.sidebtn i{font-style:normal;color:var(--gold)}
+.side{position:fixed;left:0;top:var(--toch,80px);bottom:0;width:min(300px,86vw);z-index:45;overflow-y:auto;overscroll-behavior:contain;
+ padding:64px 18px 28px calc(env(safe-area-inset-left,0px) + 18px);background:var(--bg);border-right:1px solid var(--line2);
+ box-shadow:20px 0 40px -30px rgba(0,0,0,.5);transform:translateX(-102%);transition:transform .3s ease;visibility:hidden}
+.side.open{transform:none;visibility:visible}
+.side .sk{font:500 11px/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin:0 0 14px}
+.side ol{list-style:none;margin:0;padding:0}
+.side>ol>li{margin:0 0 14px;padding-left:12px;border-left:2px solid var(--ac)}
+.side a{color:var(--ink2);text-decoration:none;display:block;line-height:1.35}
+.side a:hover,.side a.on{color:var(--ink)}
+.side>ol>li>a{font:500 14px/1.3 var(--sans);color:var(--ink)}
+.side>ol>li>a span{font:italic 450 15px/1 var(--serif);color:var(--ac);margin-right:6px}
+.side ol ol{margin:6px 0 0}
+.side ol ol a{font-size:13px;padding:4px 0}
+.side ol ol a.on{color:var(--ac)}
+:root[data-mode="light"] .side{background:#FFFCF7}
+:target,section [id]{scroll-margin-top:calc(var(--toch,80px) + 16px)}
+section{scroll-margin-top:var(--toch,80px)}
+.page{transition:margin-left .3s ease}
+@media (min-width:900px){html.side-open .page{margin-left:min(300px,86vw)}html.side-open .side{box-shadow:none;top:0;padding-top:calc(var(--toch,80px) + 16px)}}
+@media (prefers-reduced-motion:reduce){.side,.page{transition:none}}
+/* Barre fine : numéro et titre sur une ligne */
+.page .toc a{display:flex;align-items:baseline;gap:8px;padding:11px 14px 12px;white-space:nowrap}
+.page .toc a span{display:inline;font-size:16px;margin:0}
+#sideBtn{height:32px;padding:0 11px;top:calc(env(safe-area-inset-top,0px) + (var(--toch,48px) - 32px) / 2)}
+html body div.mode{height:32px;align-items:center;top:calc(env(safe-area-inset-top,0px) + (var(--toch,48px) - 32px) / 2)}
+html body div.mode button{padding:4px 9px;font-size:14px}
+</style>
+<button class="sidebtn" id="sideBtn" aria-expanded="false" aria-controls="side" aria-label="Sommaire" title="Sommaire" data-en-aria-label="Contents" data-en-title="Contents"><i>☰</i></button>
+<nav class="side" id="side" aria-label="Sommaire détaillé"><p class="sk">Sommaire</p><ol id="sideList"></ol></nav>
+<script>
+(function(){
+ var toc=document.querySelector('.toc'),side=document.getElementById('side'),btn=document.getElementById('sideBtn'),list=document.getElementById('sideList'),r=document.documentElement;
+ var md=document.querySelector('.mode');
+ function h(){r.style.setProperty('--toch',(toc?toc.offsetHeight:0)+'px');if(md)r.style.setProperty('--modew',md.offsetWidth+'px');}h();addEventListener('resize',h);
+ var n=0,links=[];
+ function slug(t){n++;return 's'+n+'-'+t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40);}
+ document.querySelectorAll('.page section[id]').forEach(function(sec){
+  var li=document.createElement('li');li.style.setProperty('--ac',getComputedStyle(sec).getPropertyValue('--ac')||'var(--gold)');
+  var num=sec.querySelector('.sh .n'),h2=sec.querySelector('.sh h2');
+  var a=document.createElement('a');a.href='#'+sec.id;a.innerHTML='<span>'+(num?num.textContent:'')+'</span>'+(h2?h2.textContent:sec.id);li.appendChild(a);links.push([sec,a]);
+  var subs=sec.querySelectorAll('.prose h3,.sub2,.labt');
+  if(subs.length){var ol=document.createElement('ol');subs.forEach(function(s){if(!s.id)s.id=slug(s.textContent);var b=document.createElement('a');b.href='#'+s.id;b.textContent=s.textContent.replace(/^Labo · /,'Labo : ');var l=document.createElement('li');l.appendChild(b);ol.appendChild(l);links.push([s,b]);});li.appendChild(ol);}
+  list.appendChild(li);});
+ function set(o){side.classList.toggle('open',o);r.classList.toggle('side-open',o);btn.setAttribute('aria-expanded',String(o));}
+ btn.onclick=function(){set(!side.classList.contains('open'));};
+ side.addEventListener('click',function(e){if(e.target.closest('a')&&innerWidth<1500)set(false);});
+ addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});
+ var tocLinks=[].slice.call(document.querySelectorAll('.toc a'));
+ function spy(){var y=(toc?toc.offsetHeight:0)+40,cur=null,curSec=null;
+  links.forEach(function(p){if(p[0].getBoundingClientRect().top<=y){cur=p[1];if(p[0].tagName==='SECTION')curSec=p[0];}});
+  links.forEach(function(p){p[1].classList.toggle('on',p[1]===cur||(curSec&&p[0]===curSec));});
+  tocLinks.forEach(function(a){a.classList.toggle('on',!!curSec&&a.getAttribute('href')==='#'+curSec.id);});}
+ addEventListener('scroll',spy,{passive:true});spy();
+})();
+</script>
+
+<script>window.FRAMES={"flow": [{"html": "<div class=\"chain\"><span class=\"on\">question<\/span><span class=\"\">SQL du modèle<\/span><span class=\"\">jetons<\/span><span class=\"\">arbre<\/span><span class=\"\">lignes<\/span><\/div><div class=\"modtag\">à écrire : t2s/llm.py<span class=\"badge next\">à écrire après le MVP<\/span><\/div><div class=\"io\"><span><b>reçoit<\/b> str (question + schéma)<\/span><span><b>rend<\/b> str (SQL)<\/span><\/div><pre class=\"code\">Which customers live in France? Give first and last names.\n\nSELECT DISTINCT T1.FirstName, T1.LastName FROM Customer AS T1\nJOIN Employee AS T2 ON T1.CustomerId = T2.EmployeeId\nWHERE T2.Country = &#x27;France&#x27;<\/pre><div class=\"tst\"><span><b>à tester<\/b>la chaîne question → SQL → refus ou lignes<\/span><span><b>type<\/b>unitaire<\/span><span><b>faux<\/b>un <code>FakeLLM<\/code> qui rend une réponse écrite d'avance<\/span><\/div>", "cap": "<b>La question, et la vraie réponse d'un petit modèle<\/b> (Qwen2.5 0,5B, obtenue en préparant la séance 7). Ce n'est qu'une proposition : la suite doit la contrôler."}, {"html": "<div class=\"chain\"><span class=\"done\">question<\/span><span class=\"on\">SQL du modèle<\/span><span class=\"\">jetons<\/span><span class=\"\">arbre<\/span><span class=\"\">lignes<\/span><\/div><div class=\"modtag\">t2s/lexer.py · tokenize, sur la réponse du modèle<span class=\"badge here\">déjà dans votre code<\/span><\/div><div class=\"io\"><span><b>reçoit<\/b> str (SQL du modèle)<\/span><span><b>rend<\/b> une ErreurLexicale<\/span><\/div><pre class=\"code\">ErreurLexicale: position 18 : caractère non supporté : &#x27;.&#x27;<\/pre><div class=\"tst\"><span><b>à tester<\/b>les habitudes des modèles (<code>;<\/code>, <code>*<\/code>, <code>T1.x<\/code>) refusées avec leur position<\/span><span><b>type<\/b>unitaire, paramétré<\/span><span><b>faux<\/b>aucun : fonction pure<\/span><\/div>", "cap": "<b>Surprise<\/b> : votre lexer refuse la requête du modèle dès le 19e caractère. <code>DISTINCT<\/code> passe comme un simple nom (<code>IDENT<\/code>), et c'est le point de <code>T1.FirstName<\/code> qui arrête tout. La <button type=\"button\" class=\"term\" data-t=\"grammar\">liste blanche<\/button> fait son travail : rien n'atteindra la base. Pour le MVP, on part donc d'une requête écrite à la main."}, {"html": "<div class=\"chain\"><span class=\"done\">question<\/span><span class=\"done\">SQL du modèle<\/span><span class=\"on\">jetons<\/span><span class=\"\">arbre<\/span><span class=\"\">lignes<\/span><\/div><div class=\"modtag\">t2s/lexer.py · tokenize<span class=\"badge here\">déjà dans votre code<\/span><\/div><div class=\"io\"><span><b>reçoit<\/b> str (SQL écrit à la main)<\/span><span><b>rend<\/b> list[Token] : 13 jetons<\/span><\/div><pre class=\"code\">SELECT FirstName, LastName FROM Customer WHERE Country = &#x27;France&#x27; LIMIT 3\n\nToken(type=&#x27;SELECT&#x27;, value=&#x27;SELECT&#x27;, pos=0)\nToken(type=&#x27;IDENT&#x27;, value=&#x27;FirstName&#x27;, pos=7)\nToken(type=&#x27;VIRGULE&#x27;, value=&#x27;,&#x27;, pos=16)\n…\nToken(type=&#x27;CHAINE&#x27;, value=&#x27;France&#x27;, pos=57)\nToken(type=&#x27;LIMIT&#x27;, value=&#x27;LIMIT&#x27;, pos=66)\nToken(type=&#x27;NOMBRE&#x27;, value=&#x27;3&#x27;, pos=72)\nToken(type=&#x27;EOF&#x27;, value=&#x27;&#x27;, pos=73)<\/pre><div class=\"tst\"><span><b>à tester<\/b>chaque position désigne le texte du jeton : <code>texte[pos:]<\/code> commence par lui<\/span><span><b>type<\/b>unitaire et <button type=\"button\" class=\"term\" data-t=\"property\">propriété<\/button><\/span><span><b>faux<\/b>aucun : fonction pure<\/span><\/div>", "cap": "<b>Des <button type=\"button\" class=\"term\" data-t=\"token\">jetons<\/button> typés, avec leur position.<\/b> Le dernier est toujours <button type=\"button\" class=\"term\" data-t=\"eof\">EOF<\/button> : le parser s'appuie dessus pour ne jamais lire au-delà."}, {"html": "<div class=\"chain\"><span class=\"done\">question<\/span><span class=\"done\">SQL du modèle<\/span><span class=\"done\">jetons<\/span><span class=\"on\">arbre<\/span><span class=\"\">lignes<\/span><\/div><div class=\"modtag\">t2s/parser.py · parse<span class=\"badge here\">déjà dans votre code<\/span><\/div><div class=\"io\"><span><b>reçoit<\/b> list[Token]<\/span><span><b>rend<\/b> Select, ou ParseError<\/span><\/div><pre class=\"code\">Select(columns=[&#x27;FirstName&#x27;, &#x27;LastName&#x27;], table=&#x27;Customer&#x27;,\n       where=Comparison(column=&#x27;Country&#x27;, operator=&#x27;=&#x27;, value=&#x27;France&#x27;),\n       limit=3)<\/pre><div class=\"tst\"><span><b>à tester<\/b><code>parse(tokenize(to_sql(arbre))) == arbre<\/code><\/span><span><b>type<\/b>propriété<\/span><span><b>faux<\/b>aucun : fonction pure<\/span><\/div>", "cap": "<b>L'<button type=\"button\" class=\"term\" data-t=\"ast\">arbre<\/button>.<\/b> À partir d'ici, plus personne ne relit le texte. <code>to_sql<\/code>, écrit dans vos tests, refait le chemin inverse : c'est un <button type=\"button\" class=\"term\" data-t=\"roundtrip\">aller-retour<\/button>."}, {"html": "<div class=\"chain\"><span class=\"done\">question<\/span><span class=\"done\">SQL du modèle<\/span><span class=\"done\">jetons<\/span><span class=\"on\">arbre<\/span><span class=\"\">lignes<\/span><\/div><div class=\"modtag\">t2s/parser.py · Parser.value, si le nombre a 4301 chiffres<span class=\"badge next\">si le modèle écrit un nombre géant<\/span><\/div><div class=\"io\"><span><b>reçoit<\/b> list[Token]<\/span><span><b>rend<\/b> ni Select, ni ParseError<\/span><\/div><pre class=\"code\">SELECT a FROM t WHERE x = 1111…1111   (4301 chiffres)\n\nValueError: Exceeds the limit (4300 digits) for integer string conversion:\nvalue has 4301 digits; use sys.set_int_max_str_digits() to increase the limit<\/pre><div class=\"tst\"><span><b>à tester<\/b>le contrat : un <code>Select<\/code> ou l'une des deux erreurs, jamais autre chose<\/span><span><b>type<\/b><button type=\"button\" class=\"term\" data-t=\"nonreg\">non-régression<\/button><\/span><span><b>faux<\/b>aucun : fonction pure<\/span><\/div>", "cap": "<b>Surprise<\/b> : la docstring promet « un <code>Select<\/code>, ou une <code>ParseError<\/code> ». Ici, c'est une <code>ValueError<\/code>, levée par <code>int(texte)<\/code> (une garde de Python depuis la 3.11). Un appelant qui attrape vos deux <button type=\"button\" class=\"term\" data-t=\"erreurs\">erreurs documentées<\/button> plante."}, {"html": "<div class=\"chain\"><span class=\"done\">question<\/span><span class=\"done\">SQL du modèle<\/span><span class=\"done\">jetons<\/span><span class=\"done\">arbre<\/span><span class=\"on\">lignes<\/span><\/div><div class=\"modtag\">à écrire : t2s/db.py · open_read_only (ici, une esquisse)<span class=\"badge mvp\">à écrire pour le MVP<\/span><\/div><div class=\"io\"><span><b>reçoit<\/b> str (SQL accepté par le parser)<\/span><span><b>rend<\/b> lignes<\/span><\/div><pre class=\"code\">rows: [(&#x27;Camille&#x27;, &#x27;Bernard&#x27;), (&#x27;Marc&#x27;, &#x27;Dubois&#x27;)]\nDELETE on the connection -&gt; OperationalError: attempt to write a readonly database<\/pre><div class=\"tst\"><span><b>à tester<\/b>lignes rendues ; <code>DELETE<\/code> refusé par SQLite<\/span><span><b>type<\/b><button type=\"button\" class=\"term\" data-t=\"integ\">intégration<\/button><\/span><span><b>faux<\/b>une petite base SQLite dans <button type=\"button\" class=\"term\" data-t=\"tmppath\">tmp_path<\/button>, pas le vrai Chinook<\/span><\/div>", "cap": "<b>Les lignes<\/b>, ici dans une base de trois clients créée pour l'occasion, ouverte en <button type=\"button\" class=\"term\" data-t=\"ro\">lecture seule<\/button>. Le <code>DELETE<\/code> envoyé directement à la connexion est refusé par SQLite lui-même : c'est la seconde barrière, indépendante du parser."}]};window.GLOSS={"text2sql": ["Text-to-SQL", "Traduire une question en langage courant (« Quels clients habitent en France ? ») en une requête SQL, puis l'exécuter pour obtenir la réponse."], "chinook": ["Chinook", "Une petite base de données d'exemple, un magasin de musique en ligne : clients, employés, factures, albums, morceaux. Un seul fichier SQLite, <code>Chinook_Sqlite.sqlite<\/code>."], "sql": ["SQL, SELECT", "Le langage des bases de données. <code>SELECT FirstName FROM Customer WHERE Country = 'France'<\/code> lit des lignes ; <code>DELETE<\/code>, <code>DROP<\/code> modifient ou détruisent : c'est ce qu'on veut empêcher."], "llm": ["LLM (modèle de langage)", "Un programme qui continue un texte. Ici on lui donne la question et la liste des tables, et il « continue » avec une requête SQL. Il peut se tromper, ou écrire autre chose que ce qu'on demande."], "ollama": ["Ollama", "Une application qui fait tourner des modèles de langage sur votre ordinateur. Votre code lui envoie une requête HTTP (<code>localhost:11434<\/code>) et reçoit le texte généré."], "lexer": ["Lexer (analyseur lexical)", "Découpe un texte en jetons : <code>SELECT<\/code>, <code>FirstName<\/code>, <code>,<\/code>, <code>'France'<\/code>… Il ne vérifie pas l'ordre des mots, seulement que chaque morceau est reconnaissable."], "token": ["Jeton (token)", "Un morceau de texte avec son type : mot-clé, nom, nombre, chaîne, symbole. Chez vous, un tuple <code>(type, valeur, ligne, colonne)<\/code>."], "parser": ["Parser (analyseur syntaxique)", "Vérifie que les jetons sont dans un ordre permis par la grammaire, et construit l'arbre. S'il bloque, il dit où : ligne, colonne, jeton attendu."], "rd": ["Descente récursive", "Une façon d'écrire un parser : une fonction par règle de la grammaire (<code>parse_select<\/code>, <code>parse_where<\/code>…), qui s'appellent entre elles."], "grammar": ["Grammaire", "La liste des formes de requêtes acceptées, écrite en règles (souvent en EBNF). Ce qui n'est pas dans la grammaire est refusé : c'est une liste blanche."], "ast": ["Arbre syntaxique (AST)", "La requête rangée en objets : une requête a des colonnes, une table, une condition… Les modules suivants lisent cet arbre au lieu de relire le texte."], "dataclass": ["dataclass", "Une classe Python dont on déclare seulement les champs : <code>@dataclass class Token: type: str; value: str<\/code>. Python écrit le constructeur et l'affichage."], "ro": ["Lecture seule", "On ouvre la base avec <code>mode=ro<\/code> (read-only) : même si une requête dangereuse passait, SQLite refuserait d'écrire. Une deuxième barrière, indépendante de la grammaire."], "mvp": ["MVP", "Minimum viable product : la plus petite version qui marche de bout en bout, même pauvre. On l'agrandit ensuite par ajouts."], "module": ["Module", "Un fichier Python (<code>parser.py<\/code>) qui regroupe ce qui va ensemble. Un module devrait avoir une seule raison de changer."], "contract": ["Contrat", "Ce qu'un module attend et ce qu'il rend : un type précis (<code>SelectQuery<\/code>, <code>Token<\/code>). Écrit d'abord, il permet à deux personnes de coder en parallèle."], "interface": ["Interface, Protocol", "Une description des méthodes attendues, sans le code : <code>class LLMClient(Protocol): def complete(self, prompt: str) -> str: ...<\/code>. Toute classe qui a ces méthodes convient."], "adapter": ["Adaptateur", "Le module qui parle à l'extérieur (Ollama, la base, un fichier) et le traduit dans les types du projet. Changer d'extérieur = changer d'adaptateur."], "core": ["Cœur", "Le code qui calcule sans entrée-sortie : pas de fichier, pas de réseau, pas d'écran. Il se vérifie seul, en quelques millisecondes."], "fake": ["Faux (fake)", "Une implémentation écrite à la main, simple et sans réseau, qui se comporte comme la vraie pour le test : un faux modèle qui rend des réponses écrites d'avance, une base SQLite en mémoire."], "pipeline": ["Pipeline", "Une suite d'étapes où la sortie de l'une est l'entrée de la suivante : texte → jetons → arbre → lignes."], "schema": ["Schéma", "La liste des tables et de leurs colonnes. SQLite la donne avec <code>PRAGMA table_info(...)<\/code>."], "ci": ["CI (intégration continue)", "GitHub relance vos tests à chaque push et à chaque PR, sur une machine propre. Réglée pour bloquer la fusion, une croix rouge empêche de casser <code>main<\/code>."], "yagni": ["YAGNI", "« You aren't gonna need it » : n'écrivez pas ce dont vous n'avez pas encore besoin, par exemple une interface qui n'a qu'une seule implémentation."], "spec": ["Commit spec:", "Un commit qui ne touche que la spécification (<code>DESIGN.md<\/code>), jamais le code. Son message commence par <code>spec:<\/code>."], "refs": ["Requêtes de référence", "Douze questions sur Chinook avec la requête SQL attendue, des plus simples aux jointures et agrégats. La liste complète est en bas de cette page, section 07."], "pr": ["Pull request (PR)", "Une demande de fusion d'une branche dans <code>main<\/code>, relue par un autre membre de l'équipe avant d'être acceptée."], "unit": ["Test unitaire", "Un test qui vérifie un seul morceau (une fonction, une classe), isolé du reste : pas de réseau, pas de vrai fichier, pas de vraie base. Il tourne en quelques millisecondes et, quand il échoue, il dit exactement où."], "integ": ["Test d'intégration", "Un test qui vérifie que plusieurs morceaux s'emboîtent : l'adaptateur, puis la conversion, puis la base. Plus lent et moins précis qu'un test unitaire, mais c'est lui qui voit les erreurs de colle entre les morceaux."], "valid": ["Test de validation", "Un test qui vérifie le programme entier du point de vue de l'utilisateur : la commande lancée sur un vrai cas donne le résultat attendu."], "blackbox": ["Boîte noire, boîte blanche", "En boîte noire, on teste à partir de ce que la fonction promet (entrées, sorties), sans lire son code. En boîte blanche, on lit le code pour viser chaque branche, chaque <code>if<\/code>."], "assert": ["assert (pytest)", "<code>assert f(2) == 4<\/code> : si l'expression est fausse, le test échoue, et pytest affiche les deux valeurs comparées. <code>pytest.raises(ValueError)<\/code> vérifie qu'une erreur est bien levée."], "param": ["Test paramétré", "<code>@pytest.mark.parametrize<\/code> : un seul test, joué sur une table de cas (entrée, sortie attendue). Une ligne de plus dans la table, un cas de plus vérifié."], "fixture": ["Fixture pytest", "Une fonction qui prépare ce dont un test a besoin (une base vide, un dossier temporaire, un faux modèle) et le nettoie après. Le test la reçoit en paramètre."], "tmppath": ["tmp_path", "Une fixture de pytest : un dossier temporaire neuf pour chaque test. On y écrit les fichiers du test, sans toucher au dépôt."], "monkeypatch": ["monkeypatch", "Une fixture de pytest qui remplace, le temps d'un test, une fonction, un attribut ou une variable d'environnement, puis remet l'original."], "stub": ["Bouchon (stub)", "Un faux minimal qui rend une valeur fixée et, parfois, note comment il a été appelé. Il remplace une dépendance qu'on ne veut pas appeler pour de vrai."], "oracle": ["Oracle", "Ce qui dit quelle est la bonne réponse : une valeur calculée à la main, une autre implémentation de confiance (SQLite, numpy), ou une propriété qui doit toujours être vraie."], "property": ["Test de propriété", "On énonce une règle vraie pour toutes les entrées (« relire ce qu'on a écrit rend l'original »), et la bibliothèque hypothesis essaie des centaines d'entrées pour la faire tomber."], "hypothesis": ["hypothesis", "Une bibliothèque Python de tests de propriété. Elle génère des entrées avec un aléa biaisé vers les cas difficiles (vide, zéro, unicode, très grand), et quand une entrée fait échouer le test, elle la réduit au plus petit contre-exemple."], "shrink": ["Réduction du contre-exemple", "Quand hypothesis trouve une entrée qui fait échouer le test, elle la simplifie pas à pas (liste plus courte, nombre plus petit, texte plus court) tant que l'échec persiste. On lit donc le cas le plus simple."], "seed": ["Graine (seed)", "Le point de départ du hasard. Avec la même graine, hypothesis rejoue les mêmes entrées : un échec trouvé une fois se reproduit à coup sûr (<code>--hypothesis-seed=1<\/code>)."], "roundtrip": ["Aller-retour", "Une propriété de la forme « décoder ce qu'on a encodé rend l'original » : <code>parse(format(x)) == x<\/code>. Elle n'a pas besoin de connaître la bonne réponse."], "invariant": ["Invariant", "Une règle qui reste vraie quoi qu'il arrive : des probabilités qui somment à 1, un ré-import qui n'ajoute rien, une énergie qui se conserve."], "limits": ["Conditions aux limites", "Les bords du domaine d'entrée : vide, zéro, un seul élément, négatif, très grand, juste avant et juste après un seuil. C'est là que se cachent la plupart des bugs."], "coverage": ["Couverture de code", "La part du code exécutée par les tests : par instructions (chaque ligne) ou par branches (chaque côté de chaque <code>if<\/code>). 100 % ne prouve rien ; 0 % prouve qu'un fichier n'est jamais vérifié."], "nonreg": ["Test de non-régression", "Pour chaque bug corrigé, un test qui échoue sur l'ancien code et passe sur le nouveau. Il empêche le bug de revenir sans bruit."], "tdd": ["TDD", "Test-driven development : écrire d'abord le test (il échoue, rouge), puis le code le plus simple qui le fait passer (vert), puis nettoyer. Et recommencer."], "flaky": ["Test instable (flaky)", "Un test qui passe ou échoue selon le moment : il dépend de l'heure, du réseau, de l'ordre des tests ou d'un hasard non fixé. On ne peut plus le croire."], "eof": ["EOF", "Le jeton « fin du texte », toujours le dernier de la liste. Le parser s'appuie dessus pour ne jamais lire au-delà, et pour refuser <code>SELECT a FROM t blabla<\/code>."], "erreurs": ["ErreurLexicale, ParseError", "Vos deux erreurs documentées : la première donne la position du caractère fautif, la seconde l'indice du jeton et sa position. Un appelant ne devrait jamais en voir d'autre."]};window.FINFO={"tl": "<b>tests/test_lexer.py<\/b>Les tests du lexer : une table <code>(texte, jetons attendus)<\/code>, 15 erreurs lexicales vérifiées avec leur position, EOF unique et en dernier, <code>Token<\/code> immuable.", "tp": "<b>tests/test_parser.py<\/b>Les tests du parser : une table <code>(texte, arbre attendu)<\/code>, 21 erreurs avec indice, position et message exacts, le refus de <code>DELETE<\/code>, <code>UPDATE<\/code>, <code>INSERT<\/code>, <code>DROP<\/code>, et un test aller-retour avec <code>to_sql<\/code> sur 18 arbres.", "cli": "<b>t2s/cli.py<\/b>Pas encore écrit : la commande qui affiche les jetons, l'arbre ou l'erreur. Les critères des briques B et C de la séance 7 demandaient une commande ; aujourd'hui on ne voit le résultat qu'à travers les tests.", "db": "<b>t2s/db.py<\/b>Pas encore écrit (brique D de la séance 7) : ouvrir Chinook en lecture seule et n'exécuter que ce que le parser accepte.", "lx": "<b>t2s/lexer.py<\/b><code>Token<\/code> (dataclass figée : <code>type<\/code>, <code>value<\/code>, <code>pos<\/code>), <code>ErreurLexicale<\/code>, la classe <code>Lexer<\/code> et <code>tokenize(texte)<\/code>. Liste blanche : tout caractère inconnu est refusé avec sa position. 100 % des branches couvertes.", "ps": "<b>t2s/parser.py<\/b>Descente récursive : une méthode par règle de la grammaire (écrite en EBNF dans la docstring), <code>ParseError(message, index, pos)<\/code>, et <code>parse(jetons)<\/code>. 99 % des branches couvertes.", "nd": "<b>t2s/nodes.py<\/b>L'arbre : <code>Select(columns, table, where, limit)<\/code> et <code>Comparison(column, operator, value)<\/code>, avec <code>value: int | float | str<\/code>. hypothesis montre que ce type promet plus que la grammaire ne sait écrire.", "pp": "<b>pyproject.toml<\/b><code>dependencies = []<\/code> : le cœur est du Python pur. pytest en dépendance de développement, <code>pythonpath = [\".\"]<\/code> : <code>pytest<\/code> et <code>python -m pytest<\/code> marchent tous les deux. Ni hypothesis ni pytest-cov pour l'instant.", "dm": "<b>DESIGN.md<\/b>Le fichier existe, mais il est <b>vide<\/b>. La grammaire est écrite dans les docstrings de <code>lexer.py<\/code> et <code>parser.py<\/code>, pas ici.", "ci": "<b>.github/workflows<\/b>Pas de CI : rien ne relance les 107 tests à chaque push, et rien ne bloque une fusion (il n'y a d'ailleurs ni branche ni PR).", "ch": "<b>chinook.sqlite<\/b>La base d'exemple n'est pas dans le dépôt. Les tests de <code>db.py<\/code> n'en auront pas besoin : une petite base créée dans <code>tmp_path<\/code> suffit."};</script>
+<script>/* Companion helpers: step player, brick diagrams, small SVG charts. Vanilla JS, no dependency. */
+window.CC = (function () {
+  "use strict";
+  var RM = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function fr(x, d) { return Number(x).toFixed(d === undefined ? 2 : d).replace(".", ",").replace("-", "−"); }
+
+  /* Step player: frames = [{cap: html, render: fn(stage) | html: string}] */
+  function player(el, frames, opt) {
+    opt = opt || {};
+    el.classList.add("pl"); el.tabIndex = 0;
+    el.innerHTML = '<div class="pl-stage"></div><p class="pl-cap"></p><div class="ctl"><button type="button" data-a="prev">◀</button>' +
+      '<button type="button" data-a="play">lecture</button><button type="button" data-a="next">▶</button><span class="pl-dots"></span><span class="cnt"></span></div>';
+    var stage = $(".pl-stage", el), cap = $(".pl-cap", el), dots = $(".pl-dots", el), cnt = $(".cnt", el);
+    var bPrev = $('[data-a=prev]', el), bNext = $('[data-a=next]', el), bPlay = $('[data-a=play]', el);
+    if (opt.h) el.style.setProperty("--plh", opt.h + "px");
+    var i = 0, timer = null;
+    dots.innerHTML = frames.map(function (_, k) { return "<i data-k='" + k + "'></i>"; }).join("");
+    function show(k) {
+      i = Math.max(0, Math.min(frames.length - 1, k));
+      var f = frames[i];
+      stage.innerHTML = "";
+      if (f.render) f.render(stage, i); else stage.innerHTML = f.html || "";
+      if (!RM) { stage.classList.remove("fadein"); void stage.offsetWidth; stage.classList.add("fadein"); }
+      cap.innerHTML = f.cap || "";
+      cnt.textContent = (i + 1) + " / " + frames.length;
+      [].forEach.call(dots.children, function (d, k) { d.classList.toggle("on", k === i); });
+      bPrev.disabled = i === 0; bNext.disabled = i === frames.length - 1;
+      if (opt.onShow) opt.onShow(i);
+    }
+    function stop() { if (timer) { clearInterval(timer); timer = null; } bPlay.textContent = "lecture"; }
+    bPrev.onclick = function () { stop(); show(i - 1); };
+    bNext.onclick = function () { stop(); show(i + 1); };
+    bPlay.onclick = function () {
+      if (timer) { stop(); return; }
+      if (i === frames.length - 1) show(0);
+      bPlay.textContent = "pause";
+      timer = setInterval(function () { if (i >= frames.length - 1) stop(); else show(i + 1); }, opt.ms || 2600);
+    };
+    dots.onclick = function (e) { var k = e.target.getAttribute("data-k"); if (k !== null) { stop(); show(+k); } };
+    el.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { e.preventDefault(); stop(); show(i + 1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); stop(); show(i - 1); }
+    });
+    show(0);
+    return { show: show, get i() { return i; } };
+  }
+
+  /* Brick diagram: rows of node ids; steps = [{on: [ids], cap}] played by a player. */
+  var KIND = { data: "donnée", fn: "brique", test: "test", store: "stockage", ext: "extérieur", bad: "refusé" };
+  function bricks(el, spec) {
+    var rows = spec.rows || [spec.nodes.map(function (n) { return n.id; })];
+    var byId = {}; spec.nodes.forEach(function (n) { byId[n.id] = n; });
+    function draw() {
+      return '<div class="bricks">' + rows.map(function (r) {
+        return '<div class="row">' + r.map(function (id, k) {
+          var n = byId[id];
+          return (k ? '<span class="arw" data-to="' + id + '">→</span>' : "") +
+            '<div class="bk ' + (n.k || "fn") + '" data-id="' + id + '"><span class="kd">' + (n.kd || KIND[n.k || "fn"]) + '</span><span class="tt">' + n.t + "</span>" + (n.s ? '<span class="ss">' + n.s + "</span>" : "") + "</div>";
+        }).join("") + "</div>";
+      }).join("") + "</div>";
+    }
+    var steps = spec.steps || [{ on: [], cap: spec.cap || "" }];
+    var frames = steps.map(function (s) {
+      return { cap: s.cap, render: function (stage) {
+        stage.innerHTML = draw();
+        var b = $(".bricks", stage);
+        if (s.on && s.on.length) {
+          b.classList.add("playing");
+          s.on.forEach(function (id) {
+            var n = $('[data-id="' + id + '"]', b); if (n) n.classList.add("lit");
+            var a = $('[data-to="' + id + '"]', b); if (a) a.classList.add("lit");
+          });
+        }
+      } };
+    });
+    return player(el, frames, { ms: spec.ms || 3000, h: spec.h || 120 });
+  }
+
+  /* Line chart. series: [{pts:[[x,y]...], c:"var(--gold)", w, dash}] */
+  function line(series, o) {
+    var W = o.W || 720, H = o.H || 260, L = o.L || 52, R = 14, T = 12, B = 30;
+    var x0 = o.xmin, x1 = o.xmax, y0 = o.ymin, y1 = o.ymax;
+    function X(x) { return L + (W - L - R) * (x - x0) / (x1 - x0); }
+    function Y(y) { if (o.log) { y = Math.log10(y); } var a = o.log ? Math.log10(y0) : y0, b = o.log ? Math.log10(y1) : y1; return T + (H - T - B) * (1 - (y - a) / (b - a)); }
+    var s = '<svg class="ch" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + esc(o.label || "graphique") + '">';
+    (o.yt || []).forEach(function (t) { var y = Y(t[0]); s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y + '" y2="' + y + '" stroke="var(--line)"/><text x="' + (L - 6) + '" y="' + (y + 4) + '" text-anchor="end">' + t[1] + "</text>"; });
+    (o.xt || []).forEach(function (t) { s += '<text x="' + X(t[0]) + '" y="' + (H - 9) + '" text-anchor="middle">' + t[1] + "</text>"; });
+    (o.bands || []).forEach(function (b) { s += '<rect x="' + X(b[0]) + '" y="' + T + '" width="' + (X(b[1]) - X(b[0])) + '" height="' + (H - T - B) + '" fill="' + b[2] + '"/>'; });
+    s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + (H - B) + '" y2="' + (H - B) + '" stroke="var(--line2)"/>';
+    series.forEach(function (se) {
+      var d = se.pts.map(function (p, k) { return (k ? "L" : "M") + X(p[0]).toFixed(1) + " " + Y(p[1]).toFixed(1); }).join("");
+      s += '<path d="' + d + '" fill="none" stroke="' + se.c + '" stroke-width="' + (se.w || 2) + '"' + (se.dash ? ' stroke-dasharray="' + se.dash + '"' : "") + "/>";
+    });
+    (o.dots || []).forEach(function (m) { s += '<circle cx="' + X(m[0]) + '" cy="' + Y(m[1]) + '" r="' + (m[3] || 4) + '" fill="' + m[2] + '"/>' + (m[4] ? '<text class="lab" x="' + (X(m[0]) + 7) + '" y="' + (Y(m[1]) - 7) + '">' + m[4] + "</text>" : ""); });
+    return s + "</svg>";
+  }
+
+  /* Horizontal bars: items [{t, v, c, note}] with v in [0, max] */
+  function bars(items, o) {
+    o = o || {};
+    var max = o.max || Math.max.apply(null, items.map(function (i) { return i.v; }));
+    return '<div style="display:grid;gap:7px">' + items.map(function (it) {
+      return '<div style="display:grid;grid-template-columns:' + (o.lw || "150px") + ' 1fr ' + (o.vw || "70px") + ';gap:10px;align-items:center;font-size:13.5px">' +
+        '<span style="color:var(--ink2);font-family:' + (o.mono ? "var(--mono)" : "inherit") + '">' + it.t + "</span>" +
+        '<span style="height:14px;background:var(--line);border-radius:99px;overflow:hidden"><i style="display:block;height:100%;width:' + (100 * it.v / max).toFixed(1) + "%;background:" + (it.c || "var(--ac)") + ';transition:width .5s"></i></span>' +
+        '<span class="mono" style="color:var(--ink);text-align:right">' + (it.l !== undefined ? it.l : it.v) + "</span></div>";
+    }).join("") + "</div>";
+  }
+
+  function legend(items) {
+    return '<div class="legend">' + items.map(function (i) { return '<span class="' + (i.dash ? "d" : "") + '" style="--lc:' + i.c + '">' + i.t + "</span>"; }).join("") + "</div>";
+  }
+
+  function mulberry(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+  /* Auto-init brick diagrams declared as <div data-bricks="NAME"> with window.BRICKS[NAME]. */
+  function init() {
+    [].forEach.call(document.querySelectorAll("[data-bricks]"), function (el) { bricks(el, window.BRICKS[el.getAttribute("data-bricks")]); });
+  }
+  return { player: player, bricks: bricks, line: line, bars: bars, legend: legend, esc: esc, fr: fr, rng: mulberry, RM: RM, init: init, $: $ };
+})();
+</script>
+<script>(function(){"use strict";
+var F=window.FRAMES;
+[].forEach.call(document.querySelectorAll("[data-frames]"),function(el){CC.player(el,F[el.getAttribute("data-frames")],{ms:5200,h:120});});
+var G=window.GLOSS,box=document.createElement("div");box.id="gloss";box.hidden=true;box.setAttribute("role","dialog");document.body.appendChild(box);var cur=null;
+function close(){box.hidden=true;if(cur)cur.setAttribute("aria-expanded","false");cur=null;}
+document.addEventListener("click",function(e){var b=e.target.closest?e.target.closest(".term"):null;
+ if(!b){if(!box.contains(e.target))close();return;}
+ if(cur===b){close();return;}
+ var g=G[b.getAttribute("data-t")];if(!g)return;close();cur=b;b.setAttribute("aria-expanded","true");
+ box.innerHTML="<b>"+g[0]+"</b>"+g[1];box.hidden=false;
+ var r=b.getBoundingClientRect(),w=Math.min(360,innerWidth*0.88),x=Math.max(12,Math.min(r.left+scrollX,scrollX+innerWidth-w-12));
+ box.style.left=x+"px";box.style.top=(r.bottom+scrollY+8)+"px";});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});
+})();</script>
+<script>(function(){var I=window.FINFO,box=document.getElementById("finfo");if(!box||!I)return;
+function show(g){[].forEach.call(document.querySelectorAll(".repomap .fbox"),function(x){x.classList.toggle("on",x===g);});box.innerHTML=I[g.getAttribute("data-f")];}
+[].forEach.call(document.querySelectorAll(".repomap .fbox"),function(g){g.addEventListener("click",function(){show(g);});g.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();show(g);}});});
+})();</script>
+<script>(function(){"use strict";
+[].forEach.call(document.querySelectorAll("[data-copy]"),function(b){b.addEventListener("click",function(){
+ var src=document.getElementById(b.getAttribute("data-copy")),msg=b.nextElementSibling;
+ function ok(t){if(msg)msg.textContent=t;}
+ try{navigator.clipboard.writeText(src.textContent).then(function(){ok("Copié.");},function(){ok("Copie refusée : sélectionnez le texte à la main.");});}
+ catch(e){ok("Copie refusée : sélectionnez le texte à la main.");}
+});});
+})();</script>
+<script>(function(){"use strict";
+var q=document.getElementById("quiz");if(!q)return;
+var steps=q.querySelectorAll(".qstep"),dots=q.querySelectorAll(".qdots button"),cur=0,seen={0:true};
+function show(i,focus){cur=Math.max(0,Math.min(steps.length-1,i));seen[cur]=true;
+ [].forEach.call(steps,function(s,j){s.hidden=j!==cur;});
+ [].forEach.call(dots,function(d,j){if(j===cur)d.setAttribute("aria-current","step");else d.removeAttribute("aria-current");d.classList.toggle("done",!!seen[j]&&j!==cur);});
+ q.querySelector(".qn").textContent=steps[cur].getAttribute("data-label");
+ q.querySelector(".qprev").disabled=cur===0;var nx=q.querySelector(".qnext");nx.disabled=cur===steps.length-1;
+ nx.textContent=cur===0?"Commencer →":cur===steps.length-2?"Le bilan →":"Ajout suivant →";
+ if(focus){var h=steps[cur].querySelector("h3");if(h)h.focus({preventScroll:true});var r=q.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.6)q.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});}}
+q.addEventListener("click",function(e){var o=e.target.closest(".qopt");
+ if(o&&!e.target.closest(".term")){o.setAttribute("aria-pressed","true");var st=o.closest(".qstep"),rv=st.querySelector(".qreveal");if(rv){rv.disabled=false;st.querySelector(".qhint").textContent="Comparez maintenant avec la proposition, ou essayez une autre option.";}return;}
+ var rv2=e.target.closest(".qreveal");if(rv2){var p=rv2.closest(".qstep").querySelector(".qprop");p.hidden=false;rv2.hidden=true;rv2.closest(".qstep").querySelector(".qhint").textContent="";return;}
+ if(e.target.closest(".qprev")){show(cur-1,true);return;}
+ if(e.target.closest(".qnext")){show(cur+1,true);return;}
+ var d=e.target.closest(".qdots button");if(d){show([].indexOf.call(dots,d),true);}});
+show(0,false);
+})();</script>
+<style id="cc-theme">#bTheme span{opacity:.45;padding:0 .2em}#bTheme span[aria-pressed="true"]{opacity:1;color:var(--gold);font-weight:600}</style>
+<script id="cc-theme-js">(function(){
+ var d=document.documentElement,mq=matchMedia("(prefers-color-scheme: light)"),K="cc-mode",ORDER=["system","dark","light"],pref=d.getAttribute("data-theme")||"system";
+ function apply(){var m=pref==="system"?(mq.matches?"light":"dark"):pref;d.setAttribute("data-mode",m);d.setAttribute("data-theme",pref);
+  document.querySelectorAll(".mode button[data-m],#bTheme [data-m]").forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-m")===pref));});
+  try{dispatchEvent(new CustomEvent("cc:mode",{detail:m}));}catch(e){}}
+ function set(p,save){if(ORDER.indexOf(p)<0)return;pref=p;if(save)try{localStorage.setItem(K,p);}catch(e){}apply();}
+ function cycle(){set(ORDER[(ORDER.indexOf(pref)+1)%3],true);}
+ function onSys(){if(pref==="system")apply();}
+ if(mq.addEventListener)mq.addEventListener("change",onSys);else if(mq.addListener)mq.addListener(onSys);
+ addEventListener("storage",function(e){if(e.key===K&&e.newValue)set(e.newValue,false);});
+ document.querySelectorAll(".mode button[data-m]").forEach(function(b){b.onclick=function(){set(b.getAttribute("data-m"),true);};});
+ var bt=document.getElementById("bTheme");
+ if(bt){bt.onclick=function(){cycle();bt.blur();};
+  addEventListener("keydown",function(e){var t=e.target||{};if((e.key==="t"||e.key==="T")&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName||"")&&!t.isContentEditable){e.stopImmediatePropagation();e.preventDefault();cycle();}},true);}
+ apply();
+})();</script>
+</body></html>
