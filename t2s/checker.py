@@ -48,11 +48,5 @@ class Checker:
 
 
 
-class Chinook_checker(Checker):
-    def __init__(self):
-        super().__init__({
-            "Customer": ["CustomerId", "FirstName", "LastName", "Country"],
-            "Track": ["TrackId", "Name", "Composer", "UnitPrice"],
-        })
 
 
