@@ -492,7 +492,19 @@ pre.code{font-variant-ligatures:none}
 
 @media (min-width:900px){.page .toc{grid-template-columns:repeat(8,1fr)}}
 </style>
-</head><body>
+<style>
+.sq{list-style:none;margin:0;padding:0;display:grid;gap:16px;max-width:92ch}
+.sq>li{border:1px solid var(--line2);border-left:3px solid var(--ac);border-radius:12px;padding:16px 18px;background:var(--bg2)}
+.sq .qt{margin:0 0 10px;font:500 17px/1.45 var(--sans);color:var(--ink)}
+.sq .lb{display:block;font:500 10.5px/1.8 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--ac)}
+.sq .pp{margin:0 0 12px;color:var(--ink2);font-size:15px}
+.sq pre.code{margin:6px 0 12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.sq pre.code .add{color:var(--green)}
+.sq pre.code .del{color:var(--coral)}
+.sq pre.code .hd{color:var(--faint)}
+.sq details.more{max-width:none}
+.sq .run{font-size:13.5px;color:var(--ink2);margin:0 0 10px}
+</style></head><body>
 <div class="mode" role="group" aria-label="Thème" data-en-aria-label="Theme" translate="no"><button data-m="system" aria-label="Thème du système" title="Thème du système" data-en-aria-label="System theme" data-en-title="System theme">auto</button><button data-m="dark" aria-label="Mode sombre" title="Mode sombre" data-en-aria-label="Dark mode" data-en-title="Dark mode">☾</button><button data-m="light" aria-label="Mode clair" title="Mode clair" data-en-aria-label="Light mode" data-en-title="Light mode">☀</button><span class="msep i18n" aria-hidden="true"></span><button class="i18n" data-l="fr" lang="fr">FR</button><button class="i18n" data-l="en" lang="en">EN</button></div>
 <div class="page">
 <header class="hero">
@@ -505,7 +517,7 @@ pre.code{font-variant-ligatures:none}
 <p class="sub">Une page faite pour votre projet, à parcourir en équipe en attendant mon passage. Les mots soulignés en pointillés s'expliquent d'un clic.</p>
 <div class="chips"><span class="chip"><i>①</i>Relire votre code</span><span class="chip"><i>②</i>Repérer vos motifs</span><span class="chip"><i>③</i>Jouer les ajouts</span><span class="chip"><i>④</i>Nommer, et écarter</span><span class="chip"><i>⑤</i>Écrire vos décisions</span></div>
 </header>
-<nav class="toc"><a href="#aujourdhui" style="--ac:var(--gold)"><span>01</span>Aujourd'hui</a><a href="#code" style="--ac:var(--coral)"><span>02</span>Votre code</a><a href="#flux" style="--ac:var(--teal)"><span>03</span>Le flux du MVP</a><a href="#motifs" style="--ac:var(--sky)"><span>04</span>Vos motifs</a><a href="#ajouts" style="--ac:var(--pink)"><span>05</span>Les ajouts</a><a href="#general" style="--ac:var(--violet)"><span>06</span>Généraliser</a><a href="#design" style="--ac:var(--green)"><span>07</span>À commiter</a><a href="#marche" style="--ac:var(--amber)"><span>08</span>D'ici le 4/01</a></nav>
+<nav class="toc"><a href="#aujourdhui" style="--ac:var(--gold)"><span>01</span>Aujourd'hui</a><a href="#code" style="--ac:var(--coral)"><span>02</span>Votre code</a><a href="#flux" style="--ac:var(--teal)"><span>03</span>Le flux du MVP</a><a href="#motifs" style="--ac:var(--sky)"><span>04</span>Vos motifs</a><a href="#ajouts" style="--ac:var(--pink)"><span>05</span>Les ajouts</a><a href="#general" style="--ac:var(--violet)"><span>06</span>Généraliser</a><a href="#design" style="--ac:var(--green)"><span>07</span>À commiter</a><a href="#marche" style="--ac:var(--amber)"><span>08</span>D'ici le 4/01</a><a href="#questions" style="--ac:var(--gold)"><span>09</span>Questions</a></nav>
 <section id="aujourdhui" style="--ac:var(--gold)">
 <div class="sh"><div class="n">01</div><div><p class="k">Pour commencer</p><h2>Le projet, la séance, où vous en êtes</h2></div></div>
 <div class="prose"><h3>Le projet en trente secondes</h3><p>Du <button type="button" class="term" data-t="text2sql">Text-to-SQL</button> vérifié. On pose une question en anglais sur une base de données (« Which customers live in France? »). Un <button type="button" class="term" data-t="llm">modèle de langage</button> propose une requête <button type="button" class="term" data-t="sql">SQL</button>. Mais on ne lui fait pas confiance : votre programme relit cette requête comme un compilateur. Le <button type="button" class="term" data-t="lexer">lexer</button> la découpe en <button type="button" class="term" data-t="token">jetons</button>, le <button type="button" class="term" data-t="parser">parser</button> vérifie qu'elle respecte une petite <button type="button" class="term" data-t="grammar">grammaire</button> et la range dans un <button type="button" class="term" data-t="ast">arbre</button>. Tout ce qui sort de la grammaire (un <code>DELETE</code>, un <code>;</code>) est refusé avec sa position. Ensuite, la requête acceptée est exécutée sur la base <button type="button" class="term" data-t="chinook">Chinook</button> ouverte en <button type="button" class="term" data-t="ro">lecture seule</button>, seconde barrière.</p><h3>L'objectif de la séance</h3><p>Relire votre code avec les mots de la séance : le <b>contrat</b> entre deux morceaux (<button type="button" class="term" data-t="protocol">Protocol</button>), la <button type="button" class="term" data-t="composition">composition</button> plutôt que l'<button type="button" class="term" data-t="inheritance">héritage</button>, et trois motifs, <button type="button" class="term" data-t="builderp">Builder</button>, <button type="button" class="term" data-t="adapterp">Adapter</button>, <button type="button" class="term" data-t="iteratorp">Iterator</button>. Le but n'est pas d'en mettre partout : c'est de reconnaître ceux qui sont <b>déjà</b> dans votre code, de voir où l'un d'eux rendrait un ajout facile, et d'écarter les autres avec une raison.</p><p><b>À 15h30</b>, votre <code>DESIGN.md</code> contient une section <code>## Design patterns</code>, écrite avec le modèle de la section 07. Coder le motif n'est pas obligatoire aujourd'hui ; les prototypes de cette page sont là si vous avez le temps.</p><h3>Où vous en êtes</h3><p><b>Un cœur solide, et la chaîne qui démarre.</b> Votre lexer et votre parser sont propres et très testés ; le 13 au soir, <code>checker.py</code> (24 tests), <code>db.py</code> en lecture seule et Chinook sont arrivés, et la commande va jusqu'à l'exécution : <b>{tests_out}</b>. Votre <code>DESIGN.md</code> est l'un des meilleurs du groupe. Restent la CI, le modèle, <code>ORDER BY</code>, et des tests pour <code>db.py</code> et la commande (0 % couverts), où se cache un vrai bug.</p><h3>En attendant mon passage</h3><p>Environ une heure, dans l'ordre :</p></div><div class="steps"><span>Relire votre code et ce qui a changé depuis le 7/12 (5 min)</span><span>Le flux du MVP : le motif de chaque étape (10 min)</span><span>Vos motifs : ce qui est déjà là, ce qui manque, la démo (15 min)</span><span>Les ajouts : où, avec quel motif, combien de fichiers (15 min)</span><span>Mettre les noms du cours sur votre découpage (5 min)</span><span><b>Vos motifs</b>, avec le modèle de la section 07, dans <code>DESIGN.md</code>, commit (20 min)</span></div><p class="idea">Votre lexer est un <b>itérateur qui s'ignore</b> : <code>suivant()</code> rend un jeton à la fois. Appelé deux fois, <code>tokens()</code> rend une liste vide (ou presque) : c'est le piège de la slide 40, chez vous.</p>
@@ -652,6 +664,68 @@ SELECT a FROM t WHERE x = 1.2345678901234568e+16 ErreurLexicale: position 26 : n
 <section id="marche" style="--ac:var(--amber)">
 <div class="sh"><div class="n">08</div><div><p class="k">Une proposition pour les vacances</p><h2>D'ici le 4 janvier</h2></div></div>
 <dl class="ctx"><dt>Où on en est</dt><dd>Votre <code>DESIGN.md</code> dit quels motifs vous utilisez, et pourquoi.</dd><dt>Objectif</dt><dd>Une proposition jusqu'au 4 janvier, à ajuster avec moi. Ensuite : séance projets le 11 janvier, soutenance le 18 janvier.</dd></dl><div class="prose"><p>Le vérificateur et la base sont arrivés le 13 : la chaîne démarre. <b>Mettez un nom en face de chaque brique aujourd'hui</b>. Brique A d'abord, puis B, C et D en parallèle. Environ <b>4 heures par personne</b> sur les vacances.</p></div><div class="grid2 brk"><div class="card" style="--c:var(--sky)"><h3><b>A</b>La CI, et main protégée</h3><p><code>.github/workflows/tests.yml</code> qui lance <code>pytest -q</code> et <code>mypy t2s</code>.</p><p class="done">une PR avec un test cassé affiche une croix rouge et ne peut pas être fusionnée.</p></div><div class="card" style="--c:var(--violet)"><h3><b>B</b>to_sql et l'aller-retour</h3><p><code>t2s/render.py</code>, puis <code>tests/test_properties.py</code> ; la décision sur <code>value</code>.</p><p class="done">la propriété <code>parse(tokenize(to_sql(t))) == t</code> passe sur 300 exemples, le grand nombre compris.</p></div><div class="card" style="--c:var(--pink)"><h3><b>C</b>db.py et la commande, testés</h3><p>La petite base dans <code>conftest.py</code> ; des tests de <code>db.py</code> et de la commande (<code>capsys</code>) ; le retour après une erreur lexicale.</p><p class="done">une écriture (<code>DELETE</code>) échoue sur la base ouverte en lecture seule, testé ; la chaîne non terminée affiche « Refusé » et s'arrête, testé.</p></div><div class="card" style="--c:var(--teal)"><h3><b>D</b>ORDER BY, test d'abord</h3><p>Le test rouge commité, puis lexer, parser, nœuds, <code>to_sql</code>.</p><p class="done">l'historique montre le test avant le code ; les 131 tests restent verts.</p></div></div><div class="prose"><h3>Ensuite, ce que vous pouvez essayer d'implémenter</h3></div><div class="skip"><span><code>LLMClient</code>, <code>FakeLLM</code> et <code>pipeline.py</code>, test d'abord</span><span>les jointures</span></div><div class="prose"><h3>Pour aller plus loin</h3></div><div class="skip"><span>le lexer en générateur, si un jour la requête est longue ou lue par morceaux</span><span><code>functools.singledispatch</code> pour <code>to_sql</code>, si l'arbre grandit</span></div><div class="prose"><h3>Le 4 janvier, en début de séance</h3><p>Environ cinq minutes par équipe : ce qu'on regardera ensemble :</p><ul><li>les quatre briques, avec un nom en face de chacune ;</li><li>la CI rouge puis verte sur une vraie PR ;</li><li>la propriété aller-retour, et votre décision sur <code>value</code> ;</li><li>la section <code>## Design patterns</code> de <code>DESIGN.md</code>.</li></ul><p>Puis la séance est consacrée à vos projets ; la soutenance du 18 janvier vous demandera d'expliquer chacun de ces choix.</p></div>
+</section>
+<section id="questions" style="--ac:var(--gold)">
+<div class="sh"><div class="n">09</div><div><p class="k">En plus de cette page</p><h2>Les questions de la séance</h2></div></div>
+<dl class="ctx"><dt>Où on en est</dt><dd>Les sections précédentes couvrent déjà la plupart des points dont je vous parlerai en passant.</dd><dt>Objectif</dt><dd>Les questions qui n'y sont pas encore. Réfléchissez-y avant de déplier la réponse et le changement proposé.</dd></dl><ol class="sq"><li><p class="qt"><code>SELECT name FROM artist</code> est refusé : est-ce le bon comportement ?</p><span class="lb">De quoi on parle</span><p class="pp">Votre vérificateur compare les noms avec <code>in</code>, donc à la casse près. Or SQLite ne distingue pas les majuscules dans les noms de tables et de colonnes : la même requête, envoyée directement à la base, rend <code>('AC/DC',)</code>.</p><details class="more"><summary>Où regarder dans votre code</summary><pre class="code"># t2s/checker.py, lignes 12 à 33 · in compare les noms à la casse près
+  12      def check_table(self):
+  13          if not self.requete.table in self.bd:
+  14              self.erreurs.append(Exception(f"Table {self.requete.table} non trouvée"))   
+  15              return False
+  16          return True
+  17          
+  18  
+  19      def check_columns_select(self):
+  20          "vérifie que les colonnes après from sont dans la table après select"
+  21          for column in self.requete.columns:
+  22              if column not in self.bd[self.requete.table]:
+  23                  self.erreurs.append(Exception(f"Colonne {column} non trouvée dans la table {self.requete.table}"))
+  24                  return False
+  25          return True
+  26              
+  27      def check_columns_where(self):
+  28          "vérifie que la colonne après where est dans la table après select"
+  29          if self.requete.where:
+  30              if self.requete.where.column not in self.bd[self.requete.table]:
+  31                  self.erreurs.append(Exception(f"Colonne {self.requete.where.column} non trouvée dans la table {self.requete.table}"))
+  32                  return False
+  33          return True</pre></details><span class="lb">Exemple, exécuté</span><p class="pp">python -m t2s.cli "SELECT name FROM artist LIMIT 1" (dernières lignes) :</p><pre class="code">Table artist non trouvée
+Requête refusée par le checker</pre><span class="lb">Pourquoi c'est important</span><p class="pp">C'est une question de contrat, pas de code : le vérificateur doit-il être plus strict que la base ? Un modèle de langage écrit souvent en minuscules : la réponse change le taux de refus.</p><details class="more"><summary>Une réponse, à lire après y avoir réfléchi</summary><p class="pp">Pas de réponse unique, mais une décision à écrire dans <code>DESIGN.md</code>. Deux choix défendables : comparer sans la casse (comme SQLite), ou rester strict et le dire au modèle dans le prompt. À éviter : laisser l'écart implicite. Le changement ci-dessous montre le premier choix.</p></details><details class="more"><summary>Le changement proposé, exactement</summary><pre class="code"><span class="hd">+++ tests/test_case.py (nouveau fichier)</span>
+<span class="add">+# test_case.py: like SQLite, the checker ignores the case of table and column names.</span>
+<span class="add">+from t2s.checker import Checker</span>
+<span class="add">+from t2s.nodes import Select</span>
+<span class="add">+</span>
+<span class="add">+</span>
+<span class="add">+def test_lowercase_names_are_accepted():</span>
+<span class="add">+    assert Checker({"Artist": ["ArtistId", "Name"]}).check(Select(["name"], "artist"), silent=True)</span>
+
+<span class="hd">--- t2s/checker.py</span>
+<span class="hd">@@ -8,8 +8,9 @@</span>
+         self.requete: Select = None
+         self.erreurs: list[Exception] = []
+<span class="del">-        self.bd: dict[str, list[str]] = bd  # nom de table -&gt; liste de colonnes</span>
+<span class="add">+        # like SQLite, names are compared without case</span>
+<span class="add">+        self.bd: dict[str, list[str]] = {t.lower(): [c.lower() for c in cols] for t, cols in bd.items()}</span>
+ 
+     def check_table(self):
+<span class="del">-        if not self.requete.table in self.bd:</span>
+<span class="add">+        if self.requete.table.lower() not in self.bd:</span>
+             self.erreurs.append(Exception(f"Table {self.requete.table} non trouvée"))   
+             return False
+<span class="hd">@@ -20,5 +21,5 @@</span>
+         "vérifie que les colonnes après from sont dans la table après select"
+         for column in self.requete.columns:
+<span class="del">-            if column not in self.bd[self.requete.table]:</span>
+<span class="add">+            if column.lower() not in self.bd[self.requete.table.lower()]:</span>
+                 self.erreurs.append(Exception(f"Colonne {column} non trouvée dans la table {self.requete.table}"))
+                 return False
+<span class="hd">@@ -28,5 +29,5 @@</span>
+         "vérifie que la colonne après where est dans la table après select"
+         if self.requete.where:
+<span class="del">-            if self.requete.where.column not in self.bd[self.requete.table]:</span>
+<span class="add">+            if self.requete.where.column.lower() not in self.bd[self.requete.table.lower()]:</span>
+                 self.erreurs.append(Exception(f"Colonne {self.requete.where.column} non trouvée dans la table {self.requete.table}"))
+                 return False</pre><p class="run"><b>Vérifié</b>, Python 3.14.6, sur une copie du dépôt.<br>avant le changement, <code>pytest -q tests/test_case.py</code> : <code>1 failed in 0.11s</code><br>après, <code>pytest -q</code> : <code>132 passed in 0.19s</code></p><p class="pp">Si l'équipe choisit d'imiter SQLite. Si elle choisit de rester stricte, rien à changer dans le code : une phrase dans <code>DESIGN.md</code> et une consigne dans le prompt du modèle.</p></details></li></ol>
 </section>
 <footer><span>TDLOG · séance 9 · projet 10</span><div class="pj"><span>design patterns</span></div></footer>
 </div>
